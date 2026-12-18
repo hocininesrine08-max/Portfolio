@@ -1,0 +1,268 @@
+---
+import { url } from '../lib/url';
+import Layout from '../layouts/Layout.astro';
+import '../styles/case-study.css';
+import Mentors from '../components/Mentors.astro';
+
+const supervision = [
+  { name: 'M. Smara', role: 'Promoteur · Faculté de médecine, Alger 1', initials: ['MS'], tone: 'saffron' },
+  { name: 'Pr F. Cherifi', role: 'Co-promoteur · FSB, USTHB', initials: ['FC'], tone: 'coral' },
+] as const;
+
+const stats = [
+  { value: '66 + 14', label: 'patients atteints de CBP et témoins sains' },
+  { value: '40 / 66', label: 'patients avec des ANA positifs en IFI sur HEp-2' },
+  { value: '0', label: 'témoin positif : les ANA observés sont propres à la maladie' },
+  { value: '34 %', label: 'des patients AMA-M2 positifs ont un aspect moucheté, le plus fréquent' },
+];
+
+// Figure 8 of the thesis: share of PBC patients by age group (%).
+const ages = [
+  ['20–30', 2],
+  ['30–40', 12],
+  ['40–50', 18],
+  ['50–60', 34],
+  ['60–70', 18],
+  ['70–80', 12],
+  ['80–90', 4],
+] as const;
+const chartW = 560, chartH = 220, padL = 36, padB = 30, padT = 12;
+const barGap = 10;
+const barW = (chartW - padL - barGap * ages.length) / ages.length;
+const y = (v: number) => padT + (chartH - padT - padB) * (1 - v / 40);
+
+const steps = [
+  { t: 'Sérums', d: 'patients CBP classés selon le dépistage des AMA-M2, et témoins sains' },
+  { t: 'IFI sur HEp-2', d: 'dilution au 1/80, lecture au microscope à fluorescence' },
+  { t: 'Aspect de fluorescence', d: 'moucheté, MND, homogène, centromérique, cytoplasmique' },
+  { t: 'Antigènes ciblés', d: 'immunodot (Cytodot) et Luminex : anti-Sp100, anti-gp210…' },
+  { t: 'Statistiques', d: 'comparaison des groupes selon l’âge, le sexe et le statut AMA-M2' },
+];
+
+const tools = ['IFI sur cellules HEp-2', 'Immunodot', 'Luminex', 'Auto-immunité', 'Statistiques descriptives'];
+
+const card =
+  'flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;';
+const h3 = 'margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600';
+const p = 'margin:0;font-size:15px;color:#33415A';
+const eyebrow = 'font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62';
+const h2 = 'margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600';
+const section = 'max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px';
+const chip = 'background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px';
+---
+
+<Layout
+  title="Étude de cas : anticorps antinucléaires et cirrhose biliaire primitive · Nesrine Hocini"
+  description="Mémoire de Master à l'USTHB : caractérisation des anticorps antinucléaires dans la cirrhose biliaire primitive, par immunofluorescence sur HEp-2, immunodot et Luminex."
+  current="/anticorps-antinucleaires"
+  footer="compact"
+  class="case-study"
+>
+  <section style="max-width:1120px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px">
+    <a href={url('/etudes-de-cas')} style="align-self:flex-start;font-size:14px;font-weight:600;color:#4A5367;text-decoration:none">
+      &larr; Toutes les études de cas
+    </a>
+    <div style={eyebrow}>Mémoire de Master · soutenu le 15/06/2023</div>
+    <h1 style="margin:0;max-width:900px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:48px;line-height:1.08;letter-spacing:-0.02em">
+      Les anticorps antinucléaires dans la cirrhose biliaire primitive
+    </h1>
+    <p style="margin:0;max-width:760px;font-size:19px;line-height:1.55;color:#33415A">
+      Une étude rétrospective menée au laboratoire d'immunologie de l'Hôpital Central de l'Armée : quels anticorps
+      antinucléaires accompagnent la maladie, et que peuvent-ils apporter quand les anticorps antimitochondries
+      manquent ?
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span style={chip}>Hôpital Central de l'Armée, Alger</span>
+      <span style={chip}>USTHB · Master Biochimie-Immunologie</span>
+    </div>
+    <div style="padding:20px 0;border-top:1px solid #E7DCC8;border-bottom:1px solid #E7DCC8;display:flex;flex-direction:column;gap:12px">
+      <Mentors people={supervision} label="Encadrement" size="lg" />
+      <p style="margin:0;font-size:14px;color:#4A5367">Mémoire réalisé en binôme avec Rania Habib.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a
+        class="btn1"
+        href={url('/rapports/memoire-master-usthb-immunologie.pdf')}
+        style="background:#1F7A70;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:8px"
+      >
+        Lire le mémoire (PDF)
+      </a>
+      <a
+        class="btn2"
+        href={url('/etudes-de-cas')}
+        style="background:#fff;color:#1B2A41;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;border:1px solid #E7DCC8"
+      >
+        Autres études de cas
+      </a>
+    </div>
+    <div class="kpis" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
+      {
+        stats.map((s) => (
+          <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
+            <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">{s.value}</div>
+            <div style="font-size:14px;color:#4A5367">{s.label}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="contexte" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Contexte</div>
+      <h2 style={h2}>Une maladie auto-immune du foie, des anticorps pour la reconnaître</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style={card}>
+        <h3 style={h3}>La cirrhose biliaire primitive</h3>
+        <p style={p}>
+          La CBP, aujourd'hui appelée cholangite biliaire primitive, est une maladie auto-immune chronique du foie : les
+          petits canaux biliaires intra-hépatiques sont progressivement détruits. Elle touche surtout les femmes.
+        </p>
+      </div>
+      <div style={card}>
+        <h3 style={h3}>Pourquoi les ANA ?</h3>
+        <p style={p}>
+          Le diagnostic s'appuie sur les anticorps antimitochondries (AMA-M2). Certains anticorps antinucléaires, comme
+          les anti-Sp100 et anti-gp210, sont eux aussi spécifiques de la maladie : ils aident à la confirmer chez les
+          patients sans AMA, ou quand la présentation est atypique.
+        </p>
+      </div>
+    </div>
+    <figure class="fig">
+      <img
+        src={url('/images/etudes/usthb-aspects-ifi.svg')}
+        width="916"
+        height="220"
+        alt="Quatre champs de cellules HEp-2 sur fond sombre : noyaux à points fins (moucheté), à quelques gros points (MND), uniformément lumineux (homogène) et à petits points réguliers (centromérique)"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        Illustration schématique, pas une image de l'étude : les principaux aspects de fluorescence des ANA lus sur
+        cellules HEp-2. MND : multiple nuclear dots, quelques gros points nucléaires.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="methodes" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Démarche</div>
+      <h2 style={h2}>Du sérum à l'antigène ciblé</h2>
+    </div>
+    <ol class="steps" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px">
+      {
+        steps.map((s, i) => (
+          <li style="flex:1 1 180px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px">
+            <div style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700;color:#B93A16">{i + 1}</div>
+            <div style="font-weight:600;font-size:16px">{s.t}</div>
+            <div style="font-size:13px;color:#4A5367;margin-top:4px">{s.d}</div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="resultats" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Résultats</div>
+      <h2 style={h2}>Des ANA fréquents, des profils différents selon les AMA</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <figure class="fig" style="flex:1 1 460px;min-width:0">
+        <svg
+          viewBox={`0 0 ${chartW} ${chartH}`}
+          width="100%"
+          role="img"
+          aria-labelledby="ages-title"
+          style="display:block;height:auto"
+        >
+          <title id="ages-title">
+            Répartition des patients CBP par tranche d'âge : {ages.map(([a, v]) => `${a} ans ${v} %`).join(', ')}.
+          </title>
+          {
+            [0, 10, 20, 30, 40].map((t) => (
+              <g>
+                <line x1={padL} x2={chartW} y1={y(t)} y2={y(t)} stroke="#E7DCC8" />
+                <text x={padL - 8} y={y(t) + 4} text-anchor="end" font-size="11" fill="#4A5367">{t} %</text>
+              </g>
+            ))
+          }
+          {
+            ages.map(([label, v], i) => {
+              const x = padL + barGap / 2 + i * (barW + barGap);
+              return (
+                <g>
+                  <rect x={x} y={y(v)} width={barW} height={y(0) - y(v)} rx="4" fill={v === 34 ? '#1A6B62' : '#8CC9BE'} />
+                  <text x={x + barW / 2} y={y(v) - 6} text-anchor="middle" font-size="12" font-weight="600" fill="#1B2A41">{v} %</text>
+                  <text x={x + barW / 2} y={chartH - 10} text-anchor="middle" font-size="11" fill="#4A5367">{label}</text>
+                </g>
+              );
+            })
+          }
+        </svg>
+        <figcaption>
+          Répartition des patients atteints de CBP par tranche d'âge (en années). Le pic se situe entre 50 et 60 ans.
+          Données de la figure 8 du mémoire.
+        </figcaption>
+      </figure>
+      <div style={card}>
+        <h3 style={h3}>Qui sont les patients ?</h3>
+        <p style={p}>
+          L'âge moyen ne diffère pas entre les groupes (p &gt; 0,05). Chez les patients AMA-M2 positifs, les femmes sont
+          nettement majoritaires (42 femmes pour 7 hommes, p &lt; 0,05), conformément au profil connu de la maladie.
+        </p>
+        <h3 style={h3}>Les ANA en IFI</h3>
+        <p style={p}>
+          40 des 66 patients ont des ANA positifs sur HEp-2, aucun des 14 témoins. Parmi ces patients, 80 % sont aussi
+          AMA-M2 positifs.
+        </p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style={card}>
+        <h3 style={h3}>Des aspects qui changent avec les AMA</h3>
+        <div style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:#1A6B62">Moucheté / MND</div>
+        <p style={p}>
+          L'aspect moucheté domine chez les patients AMA-M2 positifs (34,4 %). Chez les AMA-M2 négatifs, c'est l'aspect
+          MND (9,4 %), suivi du centromérique. La différence entre les groupes est significative (p &lt; 0,05).
+        </p>
+      </div>
+      <div style={card}>
+        <h3 style={h3}>Anti-Sp100 et anti-gp210</h3>
+        <div style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:#1A6B62">18,4 %</div>
+        <p style={p}>
+          Sur 38 patients testés en immunodot, l'anti-Sp100 est l'anticorps le plus fréquent, à part égale chez les
+          AMA-M2 positifs et négatifs (7 patients chacun). Il est suivi de l'anti-gp210. D'autres spécificités
+          (anti-SSA, anti-SSB, anti-Scl-70, anti-PM-Scl…) n'apparaissent que chez les AMA-M2 positifs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="conclusion" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Conclusion</div>
+      <h2 style={h2}>Rechercher ANA et AMA ensemble</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style={card}>
+        <p style="margin:0;font-size:17px;color:#33415A">
+          L'IFI sur HEp-2 confirme une forte prévalence des ANA dans la CBP, avec des aspects variés. Associée à la
+          recherche des anti-Sp100 et anti-gp210, elle complète le dépistage des AMA, en particulier chez les patients
+          qui n'en ont pas.
+        </p>
+      </div>
+      <div style={card + 'background:#FFF7ED;border-color:#F3D3B5'}>
+        <h3 style={h3}>Limites</h3>
+        <p style={p}>
+          Étude rétrospective et monocentrique, avec un petit groupe de patients AMA-M2 négatifs. Les mécanismes reliant
+          ces anticorps à la maladie restent à explorer.
+        </p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      {tools.map((t) => <span style={chip}>{t}</span>)}
+    </div>
+  </section>
+</Layout>

@@ -10,9 +10,14 @@ const links = [
   { href: '/', label: 'Accueil' },
   { href: '/parcours', label: 'Parcours' },
   { href: '/competences', label: 'Compétences' },
-  { href: '/scleroprot', label: 'Étude de cas' },
+  // `within`: detail pages that belong to this section and keep its link highlighted.
+  { href: '/etudes-de-cas', label: 'Études de cas', within: ['/scleroprot', '/spidermass', '/anticorps-antinucleaires'] },
+  { href: '/hors-du-labo', label: 'Hors du labo' },
   { href: '/contact', label: 'Contact' },
 ];
+
+const ariaCurrent = (href: string, within: string[] = []) =>
+  href === current ? 'page' : within.includes(current) ? 'true' : undefined;
 ---
 
 <header class="site-header">
@@ -23,11 +28,44 @@ const links = [
     </span>
     <span class="brand-name">Nesrine Hocini</span>
   </a>
-  <nav aria-label="Navigation principale" class="nav">
-    {links.map(({ href, label }) => (
-      <a href={url(href)} class="nav-link" aria-current={href === current ? 'page' : undefined}>
+  <!-- Phones only, and only once JS is running: without it the nav stays visible as a wrapped row. -->
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+    <span class="nav-toggle-label">Menu</span>
+    <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+  </button>
+  <nav id="site-nav" aria-label="Navigation principale" class="nav">
+    {links.map(({ href, label, within }) => (
+      <a href={url(href)} class="nav-link" aria-current={ariaCurrent(href, within)}>
         {label}
       </a>
     ))}
   </nav>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.nav-toggle');
+  if (header && toggle) {
+    const setOpen = (open: boolean) => {
+      header.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.nav-toggle-label')!.textContent = open ? 'Fermer' : 'Menu';
+    };
+    toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.hasAttribute('data-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (header.hasAttribute('data-open') && !header.contains(e.target as Node)) setOpen(false);
+    });
+    // Close if the viewport grows past the phone layout with the panel open.
+    matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setOpen(false));
+    // Hairline under the sticky bar once the page has moved.
+    const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 4);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>

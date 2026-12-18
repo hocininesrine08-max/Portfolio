@@ -40,3 +40,26 @@
 .t tbody tr:last-child td {
   border-bottom: 0;
 }
+
+/* Figures taken from the reports */
+.fig {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #e7dcc8;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.fig figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4a5367;
+}

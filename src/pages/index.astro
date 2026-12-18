@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="Nesrine Hocini · Bioinformatique"
-  description="Nesrine Hocini, bioinformaticienne : analyse de données protéomiques et multi-omiques, pipelines reproductibles et validation au laboratoire."
+  description="Nesrine Hocini, bioinformaticienne : analyse de données protéomiques et multi-omiques, pipelines reproductibles et validation au laboratoire."
   current="/"
 >
   <section style="max-width:1120px;margin:0 auto;padding:24px 32px 64px;display:flex;flex-wrap:wrap;align-items:center;gap:40px">
@@ -47,7 +47,7 @@ import Layout from '../layouts/Layout.astro';
         viewBox="0 0 600 500"
         width="100%"
         role="img"
-        aria-label="Illustration : hélice d'ADN, réseau de protéines, fiole et spectre de masse"
+        aria-label="Illustration : hélice d'ADN, réseau de protéines, fiole et spectre de masse"
         style="display:block;height:auto;max-width:600px;margin:0 auto"
       >
         <circle class="art-disc" cx="320" cy="260" r="225" fill="#F3E9D8" />
@@ -631,7 +631,7 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
   <section style="max-width:1120px;margin:0 auto;padding:0 32px 72px">
-    <div style="border-top:1.5px dashed #E7DCC8;border-bottom:1.5px dashed #E7DCC8;padding:28px 0;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px">
+    <div class="logos" style="border-top:1.5px dashed #E7DCC8;border-bottom:1.5px dashed #E7DCC8;padding:28px 0;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px">
       <div style="flex:1 1 200px;font-family:Fraunces, Georgia, serif;font-size:18px;font-weight:600">
         Laboratoires et universités
       </div>
@@ -651,16 +651,28 @@ import Layout from '../layouts/Layout.astro';
   </section>
   <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
     <div style="display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start">
-      <h2 style="flex:0 1 260px;margin:0;font-family:Fraunces, Georgia, serif;font-size:36px;line-height:1.1">
-        À propos
-      </h2>
+      <div style="flex:0 1 260px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:36px;line-height:1.1">À propos</h2>
+        <figure style="margin:0;max-width:320px;display:flex;flex-direction:column;gap:8px">
+          <img
+            src={url('/images/work/labo.webp')}
+            alt="Nesrine Hocini en blouse blanche et gants, une boîte d'échantillons à la main"
+            width="720"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+            style="display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 75%;border-radius:18px;background:#F3E9D8"
+          />
+          <figcaption style="font-size:14px;color:#4A5367">Au labo</figcaption>
+        </figure>
+      </div>
       <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px">
         <p style="margin:0;font-size:19px">
           Master Bioinformatique – Omics et Biologie des Systèmes à l'Université de Lille. Double expertise en analyse
-          de données multi-omiques et en biologie expérimentale : développement de pipelines, machine learning appliqué
+          de données multi-omiques et en biologie expérimentale : développement de pipelines, machine learning appliqué
           aux omics (PCA, UMAP, t-SNE) et communication scientifique en anglais et en français.
         </p>
-        <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <div class="about-stats" style="display:flex;flex-wrap:wrap;gap:14px">
           <div style="flex:1 1 200px;min-width:0;background:#FCE3D9;border-radius:18px;padding:22px">
             <div style="font-family:Fraunces, Georgia, serif;font-size:34px;font-weight:700">Top 5 / 19</div>
             <div style="font-size:14px;opacity:.8">Master Bioinformatique, Lille</div>
@@ -679,9 +691,9 @@ import Layout from '../layouts/Layout.astro';
   </section>
   <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px">
-      <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:36px">Projet à la une</h2>
-      <a href={url('/parcours')} style="font-weight:600">
-        Tout le parcours &rarr;
+      <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:36px">Projets de recherche</h2>
+      <a href={url('/etudes-de-cas')} style="font-weight:600">
+        Toutes les études de cas &rarr;
       </a>
     </div>
     <article style="background:#fff;border:1px solid #E7DCC8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px">
@@ -708,7 +720,7 @@ import Layout from '../layouts/Layout.astro';
           Stage de Master 2 · 02/2026 – 08/2026
         </div>
         <h3 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:24px;line-height:1.2">
-          SCLEROPROT : signatures moléculaires de la sclérodermie systémique
+          SCLEROPROT : signatures moléculaires de la sclérodermie systémique
         </h3>
         <div style="font-size:14px;color:#4A5367">
           INFINITE Inserm U1286, Lille · sous la direction du{" "}
@@ -717,7 +729,7 @@ import Layout from '../layouts/Layout.astro';
           et <strong style="color:#1B2A41">Isabelle Fournier</strong>)
         </div>
         <p style="margin:0">
-          Pipeline R reproductible sur 174 individus : protéomique DIA (timsTOF fleX), comparaison des vésicules
+          Pipeline R reproductible sur 174 individus : protéomique DIA (timsTOF fleX), comparaison des vésicules
           extracellulaires et des protéines libres (155 et 18 protéines significatives), validation par Western blot,
           scRNA-seq et RT-qPCR.
         </p>
@@ -741,9 +753,14 @@ import Layout from '../layouts/Layout.astro';
             RT-qPCR
           </span>
         </div>
-        <a href={url('/scleroprot')} style="color:#1A6B62;font-weight:600">
-          Voir l'étude de cas, schémas et code &rarr;
-        </a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+          <a href={url('/scleroprot')} style="color:#1A6B62;font-weight:600">
+            Voir l'étude de cas, schémas et code &rarr;
+          </a>
+          <a href={url('/rapports/rapport-stage-M2-scleroprot.pdf')} style="color:#1A6B62;font-weight:600">
+            Lire le rapport de stage (PDF, 38 p., en anglais)
+          </a>
+        </div>
       </div>
       <div style="flex:0 1 300px;min-width:0">
         <div style="background:#FBF7F0;border:1px solid #E7DCC8;border-radius:12px;padding:10px">
@@ -751,7 +768,7 @@ import Layout from '../layouts/Layout.astro';
             viewBox="0 0 300 200"
             width="100%"
             role="img"
-            aria-label="Illustration : volcano plot"
+            aria-label="Illustration : volcano plot"
             style="display:block;height:auto;"
           >
             <line x1="30" y1="174" x2="292" y2="174" stroke="#8A8F9C" />
@@ -853,6 +870,116 @@ import Layout from '../layouts/Layout.astro';
             </text>
           </svg>
           <div style="font-size:11px;color:#4A5367">Volcano plot (illustration)</div>
+        </div>
+      </div>
+    </article>
+    <article style="margin-top:16px;background:#fff;border:1px solid #E7DCC8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px">
+      <div style="flex:0 0 72px;height:72px;border-radius:50%;background:#D8EFEA;display:flex;align-items:center;justify-content:center">
+        <svg
+          viewBox="0 0 48 48"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          fill="none"
+          stroke="#1B2A41"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="flex:0 0 40px"
+        >
+          <path d="M19 5l9 4-6 15-9-4z" />
+          <path d="M14 33a13 13 0 0 0 20-9" />
+          <path d="M8 43h32M24 33v10" />
+        </svg>
+      </div>
+      <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1A6B62">
+          Stage de Master 1 · 04/2025 – 06/2025
+        </div>
+        <h3 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:24px;line-height:1.2">
+          SpiderMass et diagnostic du cancer oral
+        </h3>
+        <div style="font-size:14px;color:#4A5367">
+          PRISM Inserm U1192, Lille · encadrée par <strong style="color:#1B2A41">Dr Léa Ledoux</strong>,
+          en collaboration avec Gustave Roussy
+        </div>
+        <p style="margin:0">
+          Modèles de classification ML (PCA, UMAP, LDA, SVM) pour distinguer zones cancéreuses, précancéreuses et
+          saines ; profilage moléculaire en temps réel, coupes FFPE, nLC-MS/MS.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+          <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+            Machine learning
+          </span>
+          <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+            SpiderMass
+          </span>
+          <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+            FFPE
+          </span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+          <a href={url('/spidermass')} style="color:#1A6B62;font-weight:600">
+            Lire l'étude de cas &rarr;
+          </a>
+          <a href={url('/rapports/rapport-stage-M1-spidermass.pdf')} style="color:#1A6B62;font-weight:600">
+            Lire le rapport de stage (PDF, 36 p., en anglais)
+          </a>
+        </div>
+      </div>
+    </article>
+    <article style="margin-top:16px;background:#fff;border:1px solid #E7DCC8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px">
+      <div style="flex:0 0 72px;height:72px;border-radius:50%;background:#FCE3D9;display:flex;align-items:center;justify-content:center">
+        <svg
+          viewBox="0 0 48 48"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          fill="none"
+          stroke="#1B2A41"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="flex:0 0 40px"
+        >
+          <path d="M24 44V26" />
+          <path d="M24 26L13 13M24 26l11-13" />
+          <path d="M8 18l7-7M33 11l7 7" />
+        </svg>
+      </div>
+      <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1A6B62">
+          Mémoire de Master · 06/2023
+        </div>
+        <h3 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:24px;line-height:1.2">
+          Anticorps antinucléaires dans la cirrhose biliaire primitive
+        </h3>
+        <div style="font-size:14px;color:#4A5367">
+          Laboratoire d'Immunologie, Hôpital Central de l'Armée, Alger · Master Biochimie-Immunologie, USTHB
+        </div>
+        <p style="margin:0">
+          Étude rétrospective sur 66 patients atteints de CBP et 14 témoins sains : détection des ANA par
+          immunofluorescence indirecte sur cellules HEp-2, comparaison des aspects de fluorescence selon le statut
+          AMA-M2, caractérisation des anticorps anti-SP100 et anti-GP210 par immunodot et Luminex.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+          <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+            IFI HEp-2
+          </span>
+          <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+            Immunodot
+          </span>
+          <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+            Luminex
+          </span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+          <a href={url('/anticorps-antinucleaires')} style="color:#1A6B62;font-weight:600">
+            Lire l'étude de cas &rarr;
+          </a>
+          <a href={url('/rapports/memoire-master-usthb-immunologie.pdf')} style="color:#1A6B62;font-weight:600">
+            Lire le mémoire (PDF, 68 p.)
+          </a>
         </div>
       </div>
     </article>

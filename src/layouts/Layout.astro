@@ -28,6 +28,8 @@ const { title, description, current, footer = 'cta', class: className } = Astro.
     <meta name="theme-color" content="#FBF7F0" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <script is:inline>
+      // Lets the phone menu collapse the nav only when its toggle can work.
+      document.documentElement.classList.add('js');
       // Opt in to scroll reveals before first paint; no-JS and reduced-motion visitors see everything at once.
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-reveal');

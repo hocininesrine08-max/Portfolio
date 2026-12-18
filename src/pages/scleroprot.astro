@@ -18,17 +18,20 @@ const supervision = [
 
 <Layout
   title="Étude de cas SCLEROPROT · Nesrine Hocini"
-  description="SCLEROPROT : signatures protéomiques de la sclérodermie systémique. Pipeline R reproductible, DIA-NN, vésicules extracellulaires et validation expérimentale."
+  description="SCLEROPROT : signatures protéomiques de la sclérodermie systémique. Pipeline R reproductible, DIA-NN, vésicules extracellulaires et validation expérimentale."
   current="/scleroprot"
   footer="compact"
   class="case-study"
 >
   <section style="max-width:1120px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px">
+    <a href={url('/etudes-de-cas')} style="align-self:flex-start;font-size:14px;font-weight:600;color:#4A5367;text-decoration:none">
+      &larr; Toutes les études de cas
+    </a>
     <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
       Stage de Master 2 · 02/2026 – 08/2026
     </div>
     <h1 style="margin:0;max-width:900px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:48px;line-height:1.08;letter-spacing:-0.02em">
-      SCLEROPROT : analyse du protéome circulant dans la sclérodermie systémique
+      SCLEROPROT : analyse du protéome circulant dans la sclérodermie systémique
     </h1>
     <p style="margin:0;max-width:760px;font-size:19px;line-height:1.55;color:#33415A">
       Un pipeline bioinformatique reproductible pour comparer deux compartiments plasmatiques, les vésicules
@@ -69,7 +72,7 @@ const supervision = [
         Retour à l'accueil
       </a>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
+    <div class="kpis" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
       <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
         <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">174</div>
         <div style="font-size:14px;color:#4A5367">individus analysés (173 en fraction EV)</div>
@@ -84,7 +87,7 @@ const supervision = [
       </div>
       <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
         <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">3</div>
-        <div style="font-size:14px;color:#4A5367">approches de validation : Western blot, scRNA-seq, RT-qPCR</div>
+        <div style="font-size:14px;color:#4A5367">approches de validation : Western blot, scRNA-seq, RT-qPCR</div>
       </div>
     </div>
   </section>
@@ -97,7 +100,7 @@ const supervision = [
         Contexte
       </div>
       <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
-        Pourquoi comparer EV et protéines libres ?
+        Pourquoi comparer EV et protéines libres ?
       </h2>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -106,7 +109,7 @@ const supervision = [
           <div style="font-weight:600;font-size:16px">Vasculopathie</div>
           <div style="font-size:13px;color:#4A5367;margin-top:4px">atteinte des microvaisseaux</div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -120,7 +123,7 @@ const supervision = [
           <div style="font-weight:600;font-size:16px">Dysrégulation immunitaire</div>
           <div style="font-size:13px;color:#4A5367;margin-top:4px">activation immunitaire chronique</div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -136,7 +139,7 @@ const supervision = [
         </div>
       </div>
       <div style="font-size:13px;color:#4A5367">
-        Schéma : la triade pathogénique de la sclérodermie. Les trois processus interagissent et se renforcent
+        Schéma : la triade pathogénique de la sclérodermie. Les trois processus interagissent et se renforcent
         mutuellement plutôt que de se succéder.
       </div>
     </div>
@@ -151,7 +154,7 @@ const supervision = [
           la première cause de mortalité liée à la maladie.
         </p>
         <p style="margin:0;font-size:15px;color:#33415A">
-          Les autoanticorps servent au diagnostic mais reflètent mal l'activité de la maladie : il manque des
+          Les autoanticorps servent au diagnostic mais reflètent mal l'activité de la maladie : il manque des
           biomarqueurs circulants dynamiques. Les vésicules extracellulaires protègent leur contenu protéique de la
           dégradation et reflètent leurs cellules d'origine. Comparer EV et protéines libres chez les mêmes patients
           apporte donc une information complémentaire.
@@ -203,7 +206,7 @@ const supervision = [
             500 µL par échantillon, cohorte du CHU de Lille
           </div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -218,7 +221,7 @@ const supervision = [
           <div style="font-weight:600;font-size:15px;line-height:1.3">Centrifugations</div>
           <div style="font-size:13px;color:#4A5367;line-height:1.45">1 500 × g puis 10 000 × g, 10 min, 4 °C</div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -254,7 +257,7 @@ const supervision = [
             trypsine, 50 µg de protéines, dessalage sur Evotip
           </div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -271,7 +274,7 @@ const supervision = [
             Evosep One couplé au timsTOF fleX, mode DIA-PASEF
           </div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -288,7 +291,7 @@ const supervision = [
             contre UniProt Homo sapiens (20 422 séquences)
           </div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -315,7 +318,7 @@ const supervision = [
             contrôle qualité, imputation, ACP, statistiques
           </div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -330,7 +333,7 @@ const supervision = [
           <div style="font-weight:600;font-size:15px;line-height:1.3">Interprétation</div>
           <div style="font-size:13px;color:#4A5367;line-height:1.45">réseaux STRING, enrichissement Gene Ontology</div>
         </div>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
           <path
             d="M7 4l6 6-6 6"
             fill="none"
@@ -414,7 +417,7 @@ const supervision = [
           </div>
         </div>
         <p style="margin:0;font-size:13px;color:#4A5367">
-          Total FREE : 174 individus. La fraction EV compte les mêmes groupes, avec 39 témoins sains au lieu de 40.
+          Total FREE : 174 individus. La fraction EV compte les mêmes groupes, avec 39 témoins sains au lieu de 40.
         </p>
       </div>
       <div style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
@@ -509,7 +512,7 @@ matrice_ev_imputee &lt;- impute.QRILC(mat_ev_safe)[[1]]</pre>
           </h3>
           <p style="margin:0;font-size:15px;color:#33415A">
             Une ACP est réalisée sur chaque matrice. Un échantillon est signalé s'il s'éloigne de l'origine de plus de
-            la moyenne + 2,5 écarts-types. Aucun échantillon n'a dépassé ce seuil : tous ont été conservés.
+            la moyenne + 2,5 écarts-types. Aucun échantillon n'a dépassé ce seuil : tous ont été conservés.
           </p>
         </div>
         <div style="flex:1.5 1 460px;min-width:0">
@@ -529,7 +532,7 @@ coords$Est_Outlier &lt;- coords$Distance_Centre &gt; seuil_outlier</pre>
             Analyse différentielle
           </h3>
           <p style="margin:0;font-size:15px;color:#33415A">
-            Test t par protéine, puis correction de Benjamini–Hochberg : une protéine est significative si sa FDR est
+            Test t par protéine, puis correction de Benjamini–Hochberg : une protéine est significative si sa FDR est
             inférieure à 0,05. Les volcano plots utilisent en plus un seuil de fold change. Pour trois groupes, une
             ANOVA précède des comparaisons post-hoc.
           </p>
@@ -598,7 +601,7 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
         <div style="display:flex;flex-wrap:wrap;gap:20px">
           <div style="flex:1.2 1 480px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
             <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
-              Vésicules extracellulaires : 155 protéines
+              Vésicules extracellulaires : 155 protéines
             </h3>
             <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
               <div style="display:flex;align-items:center;gap:12px">
@@ -661,7 +664,7 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
           </div>
           <div style="flex:1 1 420px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
             <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
-              Protéines libres : 18 protéines
+              Protéines libres : 18 protéines
             </h3>
             <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
               <div style="display:flex;align-items:center;gap:12px">
@@ -710,8 +713,8 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
           </div>
         </div>
         <p style="margin:0;font-size:13px;color:#4A5367">
-          Longueur des barres : −log10(FDR), ScS contre témoins sains. Seules les protéines du top 10 dont la FDR est
-          chiffrée dans le rapport sont tracées : C4BPA et CAND1 (EV), HBB, HBD, SELENBP1 et VWF (FREE) sont omises.
+          Longueur des barres : −log10(FDR), ScS contre témoins sains. Seules les protéines du top 10 dont la FDR est
+          chiffrée dans le rapport sont tracées : C4BPA et CAND1 (EV), HBB, HBD, SELENBP1 et VWF (FREE) sont omises.
         </p>
       </div>
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -773,7 +776,7 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
               </span>
             </div>
             <p style="margin:0;font-size:15px;color:#33415A">
-              Deux axes biologiques se dégagent : le <b>stress oxydatif</b> (PRDX2 et CAT, deux enzymes antioxydantes
+              Deux axes biologiques se dégagent : le <b>stress oxydatif</b> (PRDX2 et CAT, deux enzymes antioxydantes
               qui catabolisent le peroxyde d'hydrogène) et l'<b>atteinte pulmonaire</b> (SFTPB, protéine du surfactant).
             </p>
             <p style="margin:0;font-size:15px;color:#33415A">
@@ -795,13 +798,13 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
             </div>
             <p style="margin:0;font-size:15px;color:#33415A">
               Aucune protéine significative après correction (FDR &lt; 0,05), ni en EV ni en FREE. Ce résultat négatif
-              est conservé tel quel : la classification limitée/diffuse repose sur l'étendue de l'atteinte cutanée et ne
+              est conservé tel quel : la classification limitée/diffuse repose sur l'étendue de l'atteinte cutanée et ne
               recoupe peut-être pas l'hétérogénéité protéique.
             </p>
           </div>
           <div style="flex:1.2 1 400px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
             <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
-              Atteinte pulmonaire : ILD1 contre ILD0
+              Atteinte pulmonaire : ILD1 contre ILD0
             </h3>
             <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
               <div style="display:flex;align-items:center;gap:12px">
@@ -844,7 +847,7 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
               <div style="font-weight:600;font-size:16px">Témoins / Raynaud</div>
               <div style="font-size:13px;color:#4A5367;margin-top:2px">aucune atteinte établie</div>
             </div>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
               <path
                 d="M7 4l6 6-6 6"
                 fill="none"
@@ -858,7 +861,7 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
               <div style="font-weight:600;font-size:16px">VEDOSS</div>
               <div style="font-size:13px;color:#4A5367;margin-top:2px">diagnostic très précoce</div>
             </div>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="flow-arrow" style="flex:0 0 20px;align-self:center">
               <path
                 d="M7 4l6 6-6 6"
                 fill="none"
@@ -877,18 +880,18 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
             <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
               <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Fraction EV</h3>
               <p style="margin:0;font-size:15px;color:#33415A">
-                <b>PRDX2</b> augmente de façon progressive : témoins, puis VEDOSS, puis ScS, avec des différences
+                <b>PRDX2</b> augmente de façon progressive : témoins, puis VEDOSS, puis ScS, avec des différences
                 significatives entre les trois groupes.
               </p>
               <p style="margin:0;font-size:15px;color:#33415A">
                 <b>PON1</b> et <b>PPP2R5C</b> ne diminuent qu'entre VEDOSS et ScS. Il en va de même pour BTD, F2RL3, F8,
-                LBP, NAP1L1 et VWF par rapport au Raynaud : le changement accompagne le passage vers la fibrose.
+                LBP, NAP1L1 et VWF par rapport au Raynaud : le changement accompagne le passage vers la fibrose.
               </p>
             </div>
             <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
               <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Fraction FREE</h3>
               <p style="margin:0;font-size:15px;color:#33415A">
-                <b>APCS, GPX3, GSN, ITIH1 et ITIH2</b> diffèrent déjà entre Raynaud et VEDOSS : certains signaux
+                <b>APCS, GPX3, GSN, ITIH1 et ITIH2</b> diffèrent déjà entre Raynaud et VEDOSS : certains signaux
                 apparaissent tôt.
               </p>
               <p style="margin:0;font-size:15px;color:#33415A">
@@ -898,7 +901,7 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
             </div>
           </div>
           <p style="margin:0;font-size:13px;color:#4A5367">
-            Le sous-groupe VEDOSS compte 11 individus et le Raynaud 20 : ces comparaisons sont exploratoires.
+            Le sous-groupe VEDOSS compte 11 individus et le Raynaud 20 : ces comparaisons sont exploratoires.
           </p>
         </div>
       </div>
@@ -909,19 +912,19 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
         <div style="display:flex;flex-wrap:wrap;gap:20px">
           <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
             <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
-              EV : processus plaquettaires
+              EV : processus plaquettaires
             </h3>
             <p style="margin:0;font-size:15px;color:#33415A">
-              Top 15 des protéines surexprimées : développement des mégacaryocytes, coagulation, régulation de
+              Top 15 des protéines surexprimées : développement des mégacaryocytes, coagulation, régulation de
               l'activation plaquettaire (FDR d'environ 4×10⁻⁷ à 1×10⁻³), et catabolisme du peroxyde d'hydrogène.
             </p>
           </div>
           <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
             <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
-              FREE : processus érythrocytaires
+              FREE : processus érythrocytaires
             </h3>
             <p style="margin:0;font-size:15px;color:#33415A">
-              Top 15 : transport de l'oxygène et du CO₂, détoxification des oxydants (FDR d'environ 1×10⁻¹⁰ à 1×10⁻²),
+              Top 15 : transport de l'oxygène et du CO₂, détoxification des oxydants (FDR d'environ 1×10⁻¹⁰ à 1×10⁻²),
               le catabolisme du peroxyde d'hydrogène étant le terme le plus enrichi.
             </p>
           </div>
@@ -952,12 +955,12 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
       <div style="display:flex;flex-wrap:wrap;gap:20px">
         <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
           <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
-            Western blot : PRDX2
+            Western blot : PRDX2
           </h3>
           <div style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:#1A6B62">5 / 5</div>
           <p style="margin:0;font-size:15px;color:#33415A">
             Bande à ~22 kDa détectée chez les 5 patients ScS, quasi absente chez les 4 témoins. En comparant atteinte
-            pulmonaire ou non : détectée chez 4 patients ILD1 sur 4, signal hétérogène chez les 4 patients ILD0.
+            pulmonaire ou non : détectée chez 4 patients ILD1 sur 4, signal hétérogène chez les 4 patients ILD0.
           </p>
           <p style="margin:0;font-size:13px;color:#4A5367">
             Observation qualitative sur la fraction FREE seule (matériel EV insuffisant), à confirmer sur une cohorte
@@ -977,6 +980,32 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
           </p>
         </div>
       </div>
+      <figure class="fig">
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
+          <img
+            src={url('/images/etudes/scleroprot-umap.webp')}
+            width="501"
+            height="406"
+            alt="Carte UMAP des cellules de biopsies de peau, colorées par population : fibroblastes, macrophages, cellules endothéliales, épithéliales, NK, mastocytes, lymphocytes T…"
+            loading="lazy"
+            decoding="async"
+            style="flex:1 1 300px;min-width:0;width:auto"
+          />
+          <img
+            src={url('/images/etudes/scleroprot-prdx2.webp')}
+            width="524"
+            height="431"
+            alt="La même carte UMAP colorée selon l'expression de PRDX2, plus intense dans le groupe des fibroblastes"
+            loading="lazy"
+            decoding="async"
+            style="flex:1 1 300px;min-width:0;width:auto"
+          />
+        </div>
+        <figcaption>
+          scRNA-seq de biopsies de peau de patients ScS. À gauche, les populations cellulaires identifiées ; à droite,
+          l'expression de PRDX2. Figures du rapport de stage.
+        </figcaption>
+      </figure>
       <div style="flex:1 1 100%;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
         <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
           RT-qPCR sur fibroblastes dermiques primaires
@@ -1021,13 +1050,13 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
               <tr>
                 <th scope="row">PRDX2</th>
                 <td>TGF-β, ScS</td>
-                <td>Diminue (0,049 → 0,036) ; pas de changement chez les témoins</td>
+                <td>Diminue (0,049 → 0,036) ; pas de changement chez les témoins</td>
                 <td>0,013</td>
               </tr>
               <tr>
                 <th scope="row">CAT</th>
                 <td>TGF-β, ScS</td>
-                <td>Diminue (0,025 → 0,013) ; pas de changement chez les témoins</td>
+                <td>Diminue (0,025 → 0,013) ; pas de changement chez les témoins</td>
                 <td>0,0022</td>
               </tr>
               <tr>
@@ -1100,7 +1129,7 @@ venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
         <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Limites</h3>
         <p style="margin:0;font-size:15px;color:#33415A">
           Cohorte monocentrique et transversale. Sous-groupes de faible effectif (VEDOSS, Raynaud). Western blot
-          qualitatif : la β-actine ne convient pas comme contrôle de charge dans cette fraction pauvre en protéines, une
+          qualitatif : la β-actine ne convient pas comme contrôle de charge dans cette fraction pauvre en protéines, une
           normalisation sur l'albumine est en test.
         </p>
       </div>

@@ -16,6 +16,10 @@ const m2 = [
 const m1 = [
   { name: 'Dr Léa Ledoux', role: 'Encadrante · PRISM, Inserm U1192', initials: ['LL'], tone: 'teal' },
 ] as const;
+const mUsthb = [
+  { name: 'M. Smara', role: 'Promoteur · Faculté de médecine, Alger 1', initials: ['MS'], tone: 'saffron' },
+  { name: 'Pr F. Cherifi', role: 'Co-promoteur · FSB, USTHB', initials: ['FC'], tone: 'coral' },
+] as const;
 ---
 
 <Layout
@@ -41,7 +45,7 @@ const m1 = [
         viewBox="0 0 300 300"
         width="100%"
         role="img"
-        aria-label="Illustration : heatmap"
+        aria-label="Illustration : heatmap"
         style="display:block;height:auto;flex:0 1 300px;max-width:300px"
       >
         <circle cx="150" cy="150" r="130" fill="#F3E9D8" />
@@ -160,7 +164,7 @@ const m1 = [
       </h2>
       <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px;max-width:68ch">
         <p style="margin:0;font-size:18px;line-height:1.7">
-          Mon parcours repose sur deux cordes : la paillasse et l'analyse de données. Pendant mon stage de Master 2 à
+          Mon parcours repose sur deux cordes : la paillasse et l'analyse de données. Pendant mon stage de Master 2 à
           l'Inserm U1286 (INFINITE), sous la direction du <strong>Pr David Launay</strong>, j'ai travaillé sur la
           sclérodermie systémique à partir du plasma de 174 personnes issues de la cohorte du CHU de Lille. J'ai
           construit le pipeline d'analyse protéomique, de la donnée brute jusqu'aux candidats biomarqueurs, puis j'ai
@@ -208,14 +212,14 @@ const m1 = [
             Stage de Master 2 · 02/2026 – 08/2026
           </div>
           <h3 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:24px;line-height:1.2">
-            SCLEROPROT : signatures moléculaires de la sclérodermie systémique
+            SCLEROPROT : signatures moléculaires de la sclérodermie systémique
           </h3>
           <div style="font-size:14px;color:#4A5367">INFINITE Inserm U1286, Lille</div>
           <div style="margin:6px 0 4px;padding:14px 0;border-top:1px solid #E7DCC8;border-bottom:1px solid #E7DCC8">
             <Mentors people={m2} />
           </div>
           <p style="margin:0">
-            Pipeline R reproductible sur 174 individus : protéomique DIA (timsTOF fleX), comparaison des vésicules
+            Pipeline R reproductible sur 174 individus : protéomique DIA (timsTOF fleX), comparaison des vésicules
             extracellulaires et des protéines libres (155 et 18 protéines significatives), validation par Western blot,
             scRNA-seq et RT-qPCR.
           </p>
@@ -244,7 +248,7 @@ const m1 = [
               Voir l'étude de cas, schémas et code &rarr;
             </a>
             <a href={url('/rapports/rapport-stage-M2-scleroprot.pdf')} style="color:#1A6B62;font-weight:600">
-              Lire le rapport de stage (PDF, 68 p.)
+              Lire le rapport de stage (PDF, 38 p., en anglais)
             </a>
           </div>
         </div>
@@ -254,7 +258,7 @@ const m1 = [
               viewBox="0 0 300 200"
               width="100%"
               role="img"
-              aria-label="Illustration : volcano plot"
+              aria-label="Illustration : volcano plot"
               style="display:block;height:auto;"
             >
               <line x1="30" y1="174" x2="292" y2="174" stroke="#8A8F9C" />
@@ -391,7 +395,7 @@ const m1 = [
           </div>
           <p style="margin:0">
             Modèles de classification ML (PCA, UMAP, LDA, SVM) pour distinguer zones cancéreuses, précancéreuses et
-            saines ; profilage moléculaire en temps réel, coupes FFPE, nLC-MS/MS.
+            saines ; profilage moléculaire en temps réel, coupes FFPE, nLC-MS/MS.
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
             <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
@@ -404,9 +408,14 @@ const m1 = [
               FFPE
             </span>
           </div>
-          <a href={url('/rapports/rapport-stage-M1-spidermass.pdf')} style="color:#1A6B62;font-weight:600">
-            Lire le rapport de stage (PDF, 36 p., en anglais)
-          </a>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+            <a href={url('/spidermass')} style="color:#1A6B62;font-weight:600">
+              Lire l'étude de cas &rarr;
+            </a>
+            <a href={url('/rapports/rapport-stage-M1-spidermass.pdf')} style="color:#1A6B62;font-weight:600">
+              Lire le rapport de stage (PDF, 36 p., en anglais)
+            </a>
+          </div>
         </div>
       </article>
       <article style="background:#fff;border:1px solid #E7DCC8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px">
@@ -437,7 +446,7 @@ const m1 = [
           </h3>
           <div style="font-size:14px;color:#4A5367">PRISM Inserm U1192, Lille</div>
           <p style="margin:0">
-            Transcriptomique et protéomique par spectrométrie de masse : siRNA, RT-qPCR, Western blot, préparation SP3,
+            Transcriptomique et protéomique par spectrométrie de masse : siRNA, RT-qPCR, Western blot, préparation SP3,
             LC-MS/MS Orbitrap, MaxQuant et Perseus.
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
@@ -450,6 +459,67 @@ const m1 = [
             <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
               Orbitrap
             </span>
+          </div>
+        </div>
+      </article>
+      <article style="background:#fff;border:1px solid #E7DCC8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px">
+        <div style="flex:0 0 72px;height:72px;border-radius:50%;background:#FCE3D9;display:flex;align-items:center;justify-content:center">
+          <svg
+            viewBox="0 0 48 48"
+            width="40"
+            height="40"
+            aria-hidden="true"
+            fill="none"
+            stroke="#1B2A41"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            style="flex:0 0 40px"
+          >
+            <path d="M24 44V26" />
+            <path d="M24 26L13 13M24 26l11-13" />
+            <path d="M8 18l7-7M33 11l7 7" />
+          </svg>
+        </div>
+        <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1A6B62">
+            Mémoire de Master · soutenu le 15/06/2023
+          </div>
+          <h3 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:24px;line-height:1.2">
+            Anticorps antinucléaires dans la cirrhose biliaire primitive
+          </h3>
+          <div style="font-size:14px;color:#4A5367">
+            Laboratoire d'Immunologie, Hôpital Central de l'Armée, Alger · Master Biochimie-Immunologie, USTHB
+          </div>
+          <div style="margin:6px 0 4px;padding:14px 0;border-top:1px solid #E7DCC8;border-bottom:1px solid #E7DCC8">
+            <Mentors people={mUsthb} />
+          </div>
+          <p style="margin:0">
+            Étude rétrospective sur 66 patients atteints de CBP et 14 témoins sains : détection des ANA par
+            immunofluorescence indirecte sur cellules HEp-2, comparaison des aspects de fluorescence selon le statut
+            AMA-M2, caractérisation des anticorps anti-SP100 et anti-GP210 par immunodot et Luminex.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+            <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+              IFI HEp-2
+            </span>
+            <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+              Immunodot
+            </span>
+            <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+              Luminex
+            </span>
+            <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+              Auto-immunité
+            </span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+            <a href={url('/anticorps-antinucleaires')} style="color:#1A6B62;font-weight:600">
+              Lire l'étude de cas &rarr;
+            </a>
+            <a href={url('/rapports/memoire-master-usthb-immunologie.pdf')} style="color:#1A6B62;font-weight:600">
+              Lire le mémoire (PDF, 68 p.)
+            </a>
           </div>
         </div>
       </article>
@@ -502,6 +572,44 @@ const m1 = [
     </div>
   </section>
   <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
+    <h2 style="margin:0 0 20px;font-family:Fraunces, Georgia, serif;font-size:36px">En action</h2>
+    <div class="action-photos">
+      <figure style="--ar:720/1280;--grow:0.5625">
+        <img
+          src={url('/images/work/amphi.webp')}
+          alt="Nesrine Hocini présente en amphithéâtre, une diapositive sur la technique MALDI projetée à l'écran"
+          width="720"
+          height="1280"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Présentation en amphithéâtre</figcaption>
+      </figure>
+      <figure style="--ar:690/1092;--grow:0.632">
+        <img
+          src={url('/images/work/presentation.webp')}
+          alt="Nesrine Hocini en pleine présentation orale, télécommande en main"
+          width="690"
+          height="1092"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Présentation orale</figcaption>
+      </figure>
+      <figure class="wide" style="--ar:728/421;--grow:1.729">
+        <img
+          src={url('/images/work/promo.webp')}
+          alt="Photo de groupe de Nesrine Hocini avec sa promotion"
+          width="728"
+          height="421"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Avec la labo</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
     <h2 style="margin:0 0 12px;font-family:Fraunces, Georgia, serif;font-size:36px">Formation</h2>
     <div style="border-top:1.5px dashed #E7DCC8">
       <div style="display:flex;flex-wrap:wrap;gap:6px 28px;padding:20px 0;border-bottom:1.5px dashed #E7DCC8">
@@ -536,3 +644,45 @@ const m1 = [
     </div>
   </section>
 </Layout>
+
+<style>
+  /* Photos share one row height: each grows in proportion to its aspect ratio, so none is cropped. */
+  .action-photos {
+    display: flex;
+    gap: 14px;
+  }
+  .action-photos figure {
+    flex: var(--grow) 1 0;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .action-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ar);
+    object-fit: cover;
+    border-radius: 18px;
+    background: var(--sand);
+  }
+  .action-photos figcaption {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  /* Phones: the group photo on top at full width, the two portraits side by side below. */
+  @media (max-width: 640px) {
+    .action-photos {
+      flex-wrap: wrap;
+    }
+    .action-photos figure {
+      flex: 1 1 0;
+    }
+    .action-photos .wide {
+      flex-basis: 100%;
+      order: -1;
+    }
+  }
+</style>

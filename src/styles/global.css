@@ -176,10 +176,10 @@ a:hover {
 .nav-link:hover::after {
   transform: scaleX(1);
 }
-.nav-link[aria-current='page'] {
+.nav-link[aria-current] {
   font-weight: 700;
 }
-.nav-link[aria-current='page']::after {
+.nav-link[aria-current]::after {
   background: var(--coral);
   transform: scaleX(1);
 }
@@ -432,13 +432,234 @@ footer a:hover {
   }
 }
 
-/* ---------- Small screens ---------- */
+/* ---------- Phone menu ----------
+   Below 760px the header becomes a sticky bar: brand on the left, a Menu pill on the
+   right that drops the nav down as a list of large rows. Without JS (no .js on <html>)
+   the nav stays a wrapped row of links and the bar is not sticky. */
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+  .brand-dot {
+    width: 11px;
+    height: 11px;
+  }
+  .brand-name {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  /* No-JS fallback: keep the wrapped row, with taller tap targets. */
+  .nav-link {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .js .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    flex-wrap: nowrap;
+    background: var(--paper);
+    transition: box-shadow 0.3s ease;
+  }
+  .js .site-header[data-scrolled],
+  .js .site-header[data-open] {
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .js {
+    scroll-padding-top: 80px;
+  }
+
+  .js .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 16px 0 18px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 600 15px/1 'DM Sans', Inter, system-ui, sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.35s var(--ease-out);
+  }
+  .js .nav-toggle:active {
+    transform: scale(0.96);
+    transition-duration: 0.1s;
+  }
+  .js .site-header[data-open] .nav-toggle {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .nav-toggle-label {
+    min-width: 3.4em;
+    text-align: left;
+  }
+  .nav-toggle-icon {
+    position: relative;
+    width: 18px;
+    height: 12px;
+  }
+  .nav-toggle-icon > span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      top 0.35s var(--ease-out),
+      rotate 0.35s var(--ease-out);
+  }
+  .nav-toggle-icon > span:first-child {
+    top: 2px;
+  }
+  .nav-toggle-icon > span:last-child {
+    top: 8px;
+  }
+  [data-open] .nav-toggle-icon > span:first-child {
+    top: 5px;
+    rotate: 45deg;
+  }
+  [data-open] .nav-toggle-icon > span:last-child {
+    top: 5px;
+    rotate: -45deg;
+  }
+
+  .js .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 4px 20px 20px;
+    background: var(--paper);
+    box-shadow:
+      0 1px 0 var(--line),
+      0 28px 40px -28px rgba(27, 42, 65, 0.4);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -10px;
+    transition:
+      opacity 0.2s ease,
+      translate 0.35s var(--ease-out),
+      visibility 0s linear 0.35s;
+  }
+  .js .site-header[data-open] .nav {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.25s ease,
+      translate 0.45s var(--ease-out),
+      visibility 0s;
+  }
+  .js .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    font-family: Fraunces, Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .js .nav-link:last-child {
+    border-bottom: 0;
+  }
+  .js .nav-link[aria-current] {
+    font-weight: 700;
+  }
+  /* The underline becomes the coral dot of the brand mark, at the row's end. */
+  .js .nav-link::after {
+    display: none;
+  }
+  .js .nav-link[aria-current]::after {
+    display: block;
+    position: static;
+    width: 9px;
+    height: 9px;
+    margin-left: auto;
+    border-radius: 50%;
+    transform: none;
+  }
+}
+
+/* Smallest phones: brand and Menu pill share 280px. */
+@media (max-width: 360px) {
+  .brand-name {
+    font-size: 16px;
+  }
+  .js .nav-toggle {
+    gap: 8px;
+    padding: 0 13px 0 15px;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .js .nav,
+  .js .site-header[data-open] .nav {
+    translate: none;
+    transition: none;
+  }
+}
+
+/* Touch screens wider than the phone menu (tablets) keep the row nav: give it height. */
+@media (pointer: coarse) and (min-width: 761px) {
+  .nav-link {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Tablets: the logo row would break 2 + 2 beside its title; give it its own even row. */
+@media (min-width: 641px) and (max-width: 960px) {
+  .logos {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .logos > :first-child {
+    grid-column: 1 / -1;
+  }
+  .logos > div:not(:first-child) {
+    width: auto !important;
+  }
+}
+
+/* ---------- Phones ----------
+   Page markup is inline-styled for desktop; this layer re-composes it for a single
+   narrow column. Hook classes (.logos, .kpis, .steps, .flow-arrow, .footer-*) are
+   set in the markup; !important is needed to win over the inline styles. */
 @media (max-width: 640px) {
   .site-header,
   main > section,
   footer > div {
     padding-left: 20px !important;
     padding-right: 20px !important;
+  }
+  main > section {
+    padding-bottom: 56px !important;
+    gap: 24px !important;
   }
   main h1 {
     font-size: clamp(42px, 12.5vw, 60px) !important;
@@ -451,5 +672,225 @@ footer a:hover {
   }
   footer h2 {
     font-size: 34px !important;
+  }
+
+  /* Calls to action: equal, full-width, thumb-sized. */
+  main div:has(> .b1),
+  main div:has(> .btn1) {
+    gap: 10px !important;
+  }
+  .b1,
+  .b2,
+  .btn1,
+  .btn2 {
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+  }
+
+  /* Text links inside cards: a taller hit area without changing the look. */
+  main article a[style*='font-weight:600'] {
+    display: inline-block;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  /* Partner logos: a 2 × 2 grid instead of half-width tiles stacked one per row. */
+  .logos {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px !important;
+    padding: 22px 0 !important;
+  }
+  .logos > :first-child {
+    grid-column: 1 / -1;
+  }
+  .logos > div:not(:first-child) {
+    width: auto !important;
+    height: 64px !important;
+  }
+
+  /* About: heading + photo column takes the full width like the text below it. */
+  main div[style*='flex:0 1 260px'] {
+    flex-basis: 100% !important;
+  }
+  main div[style*='flex:0 1 260px'] > figure {
+    max-width: none !important;
+  }
+
+  .about-stats {
+    gap: 10px !important;
+  }
+  .about-stats > div {
+    padding: 16px 20px !important;
+  }
+  .about-stats > div > div:first-child {
+    font-size: 28px !important;
+  }
+
+  /* Project cards: the icon shrinks so the copy gets the width. */
+  main article[style*='padding:28px'] {
+    padding: 22px 20px !important;
+    gap: 16px !important;
+  }
+  main article > div[style*='flex:0 0 72px'] {
+    flex-basis: 48px !important;
+    height: 48px !important;
+  }
+  main article > div[style*='flex:0 0 72px'] > svg {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px !important;
+  }
+
+  /* Key figures: one ruled list instead of a stack of tall cards. */
+  .kpis {
+    gap: 0 !important;
+    margin-top: 0 !important;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .kpis > div {
+    flex: 1 1 100% !important;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 18px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .kpis > div + div {
+    border-top: 1px solid var(--line) !important;
+  }
+  .kpis > div > div:first-child {
+    flex: 0 0 auto;
+    min-width: 4.2em;
+    font-size: 24px !important;
+    line-height: 1.15;
+  }
+  .kpis > div > div:last-child {
+    line-height: 1.45;
+  }
+
+  /* Numbered methods: one connected list, the number in a gutter. */
+  .steps {
+    gap: 0 !important;
+  }
+  .steps > li {
+    flex-basis: 100% !important;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    column-gap: 12px;
+    padding: 14px 18px !important;
+    border-radius: 0 !important;
+    border-bottom-width: 0 !important;
+  }
+  .steps > li:first-child {
+    border-radius: 14px 14px 0 0 !important;
+  }
+  .steps > li:last-child {
+    border-radius: 0 0 14px 14px !important;
+    border-bottom-width: 1px !important;
+  }
+  .steps > li > :first-child {
+    grid-row: span 2;
+    line-height: 1.15;
+  }
+  .steps > li > :last-child {
+    margin-top: 2px !important;
+  }
+
+  /* Pipelines: steps stack, so the arrows between them point down. */
+  main div:has(> .flow-arrow) {
+    flex-direction: column;
+    gap: 6px !important;
+  }
+  main div:has(> .flow-arrow) > div {
+    flex: 0 0 auto !important;
+  }
+  .flow-arrow {
+    rotate: 90deg;
+  }
+
+  /* Contact cards: a long address may wrap instead of widening its card. */
+  .contact-card {
+    min-width: 0;
+    padding: 18px 20px !important;
+  }
+  .contact-card > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Horizontal bar charts: fixed label/value columns would push past 320px. */
+  main div[style*='flex:0 0 130px'] {
+    flex-basis: 104px !important;
+  }
+  main div[style*='flex:0 0 118px'] {
+    flex: 0 0 auto !important;
+  }
+
+  /* Section "see all" links and the case studies' back link. */
+  main h2 + a,
+  main section > a:first-child {
+    display: inline-block;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  main pre {
+    font-size: 12px !important;
+    padding: 14px 16px !important;
+  }
+
+  /* Footer: the decorative helix goes; contact links become full-width rows. */
+  footer > div {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  footer > div:last-child:not(:first-child) {
+    padding-top: 20px !important;
+    padding-bottom: 24px !important;
+  }
+  .footer-art {
+    display: none;
+  }
+  .footer-links {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+    margin-top: 12px !important;
+    align-self: stretch;
+    width: 100%;
+  }
+  .footer-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    border-top: 1px solid rgba(251, 247, 240, 0.16);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .footer-links a:last-child {
+    border-bottom: 1px solid rgba(251, 247, 240, 0.16);
+  }
+  .footer-links a::after {
+    content: '→';
+    margin-left: auto;
+    color: var(--saffron);
+  }
+}
+
+/* Smallest phones: the e-mail address fits its card on one line. Kept after the
+   phone layer so it wins over its padding. */
+@media (max-width: 360px) {
+  .contact-card {
+    gap: 12px !important;
+    padding: 16px !important;
   }
 }

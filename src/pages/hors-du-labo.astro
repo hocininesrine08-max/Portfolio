@@ -1,0 +1,410 @@
+---
+import { url } from '../lib/url';
+import Layout from '../layouts/Layout.astro';
+
+interface Passion {
+  title: string;
+  text: string;
+  tone: string;
+  accent: string;
+  /** Inner markup of a 48×48 line icon. */
+  icon: string;
+}
+
+const passions: Passion[] = [
+  {
+    title: 'Voyager',
+    text: "Changer de décor, se perdre dans une ville, comprendre comment les gens y vivent. Chaque voyage remplit un peu plus le carnet.",
+    tone: '#D8EFEA',
+    accent: '#1F7A70',
+    icon: '<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17M24 7c-5 5-7 11-7 17s2 12 7 17"/>',
+  },
+  {
+    title: 'Goûter',
+    text: "La meilleure porte d'entrée dans une culture, c'est sa cuisine. Marchés, street food, plats de famille : je goûte à tout.",
+    tone: '#FCE3D9',
+    accent: '#B93A16',
+    icon: '<circle cx="24" cy="26" r="12"/><circle cx="24" cy="26" r="6"/><path d="M6 10v8a3 3 0 0 0 6 0v-8M9 21v19M40 10c-3 2-4 6-4 11h4v19"/>',
+  },
+  {
+    title: 'Cuisiner',
+    text: "De retour à la maison, je refais les plats découverts en route et je fais goûter ceux de chez moi. Une cuisine, c'est aussi un labo.",
+    tone: '#FBEBC4',
+    accent: '#9A6A00',
+    icon: '<path d="M8 22h32v6a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 28z"/><path d="M4 22h40M18 16c0-3 2-3 2-6M26 16c0-3 2-3 2-6"/>',
+  },
+  {
+    title: 'Bouquiner',
+    text: 'Un livre pour le train, un autre pour le soir. Lire, c\'est voyager sans billet.',
+    tone: '#F3E9D8',
+    accent: '#1B2A41',
+    icon: '<path d="M24 12c-4-3-10-4-17-3v26c7-1 13 0 17 3 4-3 10-4 17-3V9c-7-1-13 0-17 3z"/><path d="M24 12v26"/>',
+  },
+];
+
+/**
+ * Carnet de voyage: one row per city. Photos live in public/images/hobbies/;
+ * they are tall phone shots, shown in a 3:5 frame.
+ */
+interface Trip {
+  city: string;
+  country: string;
+  note: string;
+  photos: { file: string; alt: string }[];
+}
+
+const trips: Trip[] = [
+  {
+    city: 'Rome',
+    country: 'Italie',
+    note: 'Ruelles pavées, trattorias à chaque coin de rue, le Panthéon au coucher du soleil.',
+    photos: [
+      { file: 'hobby-07.jpeg', alt: 'Le Panthéon de Rome sous un ciel rose au coucher du soleil' },
+      { file: 'hobby-10.jpeg', alt: 'Le Colisée sous un ciel bleu' },
+      { file: 'hobby-09.jpeg', alt: 'Rue pavée de Rome bordée de façades ocre et d\'une trattoria' },
+      { file: 'hobby-08.jpeg', alt: 'Rue romaine aux façades couvertes de vigne vierge, terrasses de restaurants' },
+    ],
+  },
+  {
+    city: 'Bruges',
+    country: 'Belgique',
+    note: 'Une gaufre au chocolat devant l\'hôtel de ville, les canaux fleuris, la dentelle.',
+    photos: [
+      { file: 'hobby-02.jpeg', alt: 'Gaufre au chocolat avec un petit drapeau belge devant l\'hôtel de ville de Bruges' },
+      { file: 'hobby-05.jpeg', alt: 'Canal de Bruges bordé de fleurs, avec le clocher de Notre-Dame' },
+      { file: 'hobby-01.jpeg', alt: 'Façade fleurie d\'une boutique de dentelle à Bruges' },
+    ],
+  },
+  {
+    city: 'Budapest',
+    country: 'Hongrie',
+    note: 'Le Parlement illuminé sur le Danube, et un froid qui valait le détour.',
+    photos: [
+      { file: 'hobby-03.jpeg', alt: 'Le Parlement de Budapest illuminé la nuit, reflété dans le Danube' },
+      { file: 'hobby-06.jpeg', alt: 'Montage : lampadaires sculptés, Nesrine emmitouflée au bord du Danube, le Parlement illuminé' },
+    ],
+  },
+  {
+    city: 'Paris',
+    country: 'France',
+    note: 'Un café sous la coupole des Galeries Lafayette, des pâtisseries chez Carette.',
+    photos: [
+      { file: 'hobby-04.jpeg', alt: 'Deux cafés sur un comptoir sous la coupole des Galeries Lafayette' },
+      { file: 'hobby-11.jpeg', alt: 'Montage : vue sur la tour Eiffel, carte et pâtisseries du salon de thé Carette, sa terrasse' },
+    ],
+  },
+];
+
+/** Names as written on the collage (public/images/hobbies/cats.jpeg). */
+const cats = [
+  { name: 'Simba', coat: 'roux et blanc', color: '#E8A867' },
+  { name: 'Grisou', coat: 'tigré gris', color: '#6B6760' },
+  { name: 'Kouki', coat: 'tricolore', color: '#1B2A41' },
+];
+
+interface Language {
+  name: string;
+  hello: string;
+  /** BCP 47 tag of the greeting, for screen readers. */
+  lang: string;
+  level: string;
+  /** 1 to 5. */
+  dots: number;
+  tone: string;
+}
+
+const languages: Language[] = [
+  { name: 'Arabe', hello: 'مرحبا', lang: 'ar', level: 'langue maternelle', dots: 5, tone: '#FCE3D9' },
+  { name: 'Français', hello: 'Bonjour', lang: 'fr', level: 'courant, C2 (TCF)', dots: 5, tone: '#D8EFEA' },
+  { name: 'Anglais', hello: 'Hello', lang: 'en', level: 'avancé, EF SET C2', dots: 4, tone: '#FBEBC4' },
+  { name: 'Kabyle', hello: 'Azul', lang: 'kab', level: 'je me débrouille', dots: 2, tone: '#F3E9D8' },
+  { name: 'Turc', hello: 'Merhaba', lang: 'tr', level: 'quelques bases', dots: 2, tone: '#FCE3D9' },
+  { name: 'Espagnol', hello: '¡Hola!', lang: 'es', level: "en cours d'apprentissage", dots: 1, tone: '#D8EFEA' },
+];
+---
+
+<Layout
+  title="Hors du labo · Nesrine Hocini"
+  description="Nesrine Hocini en dehors du laboratoire : voyages, gastronomie, cuisine, lecture, langues et ses chats Simba, Grisou et Kouki."
+  current="/hors-du-labo"
+>
+  <section style="max-width:1120px;margin:0 auto;padding:24px 32px 56px;display:flex;flex-wrap:wrap;align-items:center;gap:32px">
+    <div class="hero-copy" style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1A6B62">
+        Hors du labo
+      </div>
+      <h1 style="margin:0;font-family:Fraunces, Georgia, serif;font-weight:700;font-size:60px;line-height:1.05;letter-spacing:-.02em">
+        Bonne vivante, curieuse de tout.
+      </h1>
+      <p style="margin:0;font-size:19px;color:#4A5367;max-width:560px">
+        Loin de la paillasse et des scripts R, je voyage, je cuisine, je lis, j'apprends des langues et je gâte mes chats. Toujours la
+        même envie : découvrir d'autres cultures, à commencer par ce qu'on met dans l'assiette.
+      </p>
+    </div>
+    <div style="flex:0 1 300px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:18px;padding:14px">
+      <svg
+        viewBox="0 0 300 200"
+        width="100%"
+        role="img"
+        aria-label="Illustration : un avion trace sa route au-dessus d'une assiette et d'un livre"
+        style="display:block;height:auto"
+      >
+        <circle class="art-disc" cx="150" cy="112" r="78" fill="#F3E9D8" />
+        <circle class="art-sun" cx="236" cy="42" r="18" fill="#F4B942" />
+        <path
+          class="strand"
+          pathLength="1"
+          d="M30 150 C 60 60, 150 30, 250 92"
+          fill="none"
+          stroke="#1F7A70"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-dasharray="1 1"
+        />
+        <g class="art-dot">
+          <path d="M250 92 l-16 -2 l-4 -8 l-5 1 l2 9 l-12 -1 l-4 -5 l-4 1 l3 7 l-3 6 l4 1 l4 -5 l12 0 l-2 9 l5 1 l4 -8 z" fill="#1B2A41" transform="rotate(30 250 92)" />
+        </g>
+        <circle class="art-dot" cx="30" cy="150" r="6" fill="#E4572E" />
+        <g class="art-card">
+          <ellipse cx="128" cy="150" rx="46" ry="14" fill="#fff" stroke="#C9B99B" stroke-width="2" />
+          <ellipse cx="128" cy="146" rx="26" ry="7" fill="#E4572E" opacity=".85" />
+          <circle cx="118" cy="143" r="3" fill="#F4B942" />
+          <circle cx="134" cy="144" r="3" fill="#2A9D8F" />
+          <path d="M120 128 c0 -6 4 -6 4 -12 M134 128 c0 -6 4 -6 4 -12" fill="none" stroke="#C9B99B" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <g class="art-card">
+          <path d="M196 132 l40 -8 l6 30 l-40 8 z" fill="#1F7A70" />
+          <path d="M200 136 l34 -7 l5 24 l-34 7 z" fill="#FBF7F0" />
+          <path d="M207 142 l22 -4 M208 148 l22 -4 M209 154 l15 -3" stroke="#C9B99B" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
+    <h2 style="margin:0 0 20px;font-family:Fraunces, Georgia, serif;font-size:36px">Ce qui me fait vibrer</h2>
+    <div class="passions">
+      {
+        passions.map((p) => (
+          <article style={`min-width:0;background:${p.tone};border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px`}>
+            <svg
+              viewBox="0 0 48 48"
+              width="44"
+              height="44"
+              aria-hidden="true"
+              fill="none"
+              stroke={p.accent}
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={p.icon}
+            />
+            <h3 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:26px">{p.title}</h3>
+            <p style="margin:0;color:#1B2A41">{p.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
+    <div class="cats">
+      <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B93A16">
+          Mes colocs à quatre pattes
+        </div>
+        <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:44px;line-height:1.05">Team chats, pour toujours.</h2>
+        <p style="margin:0;font-size:18px;max-width:480px">
+          Impossible de parler de moi sans eux. J'adore les animaux, et les chats par-dessus tout. Trois d'entre eux
+          ont une place à part dans ma vie :
+        </p>
+        <ul style="margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px">
+          {
+            cats.map((c) => (
+              <li style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 18px 8px 10px">
+                <span aria-hidden="true" style={`width:22px;height:22px;border-radius:50%;background:${c.color};border:2px solid #FBF7F0`} />
+                <span>
+                  <span style="font-family:Fraunces, Georgia, serif;font-weight:700;font-size:20px">{c.name}</span>
+                  <span style="font-size:14px;color:#4A5367"> · {c.coat}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figure style="flex:0 1 340px;min-width:0;margin:0">
+        <img
+          src={url('/images/hobbies/cats.jpeg')}
+          alt="Montage de photos de chats en plein soleil, dont Grisou, Simba et Kouki"
+          width="724"
+          height="1280"
+          loading="lazy"
+          decoding="async"
+          style="display:block;width:100%;height:auto;border-radius:18px;rotate:2deg;box-shadow:0 18px 36px -20px rgba(27,42,65,.45)"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px">
+      <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:36px">Carnet de voyage</h2>
+      <p style="margin:0;color:#4A5367">Quatre villes, et autant de tables où je me suis attablée.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      {
+        trips.map((t) => (
+          <article class="trip">
+            <header>
+              <h3 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:30px;line-height:1.1">{t.city}</h3>
+              <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1A6B62">
+                {t.country}
+              </div>
+              <p style="margin:6px 0 0;color:#4A5367">{t.note}</p>
+            </header>
+            <div class="trip-photos">
+              {t.photos.map((p) => (
+                <figure>
+                  <img
+                    src={url(`/images/hobbies/${p.file}`)}
+                    alt={p.alt}
+                    width="900"
+                    height="1500"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px">
+    <div style="display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start">
+      <div style="flex:0 1 300px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:36px;line-height:1.1">
+          Six langues, et ce n'est pas fini.
+        </h2>
+        <p style="margin:0;color:#4A5367">
+          Apprendre une langue, c'est entrer dans une culture par l'intérieur. En ce moment, c'est au tour de
+          l'espagnol.
+        </p>
+      </div>
+      <ul style="flex:1 1 520px;min-width:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+        {
+          languages.map((l) => (
+            <li style={`background:${l.tone};border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px`}>
+              <span lang={l.lang} dir="auto" style="align-self:flex-start;font-family:Fraunces, Georgia, serif;font-size:30px;font-weight:700;line-height:1.2">
+                {l.hello}
+              </span>
+              <span style="font-weight:600">{l.name}</span>
+              <span style="display:flex;align-items:center;gap:10px;font-size:14px;color:#4A5367">
+                <span style="display:inline-flex;gap:4px" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <span style={`width:8px;height:8px;border-radius:50%;background:${n <= l.dots ? '#1B2A41' : 'rgba(27,42,65,.18)'}`} />
+                  ))}
+                </span>
+                {l.level}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .passions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 960px) {
+    .passions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .passions {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Cats get their own warm panel so they stand out from the rest of the page. */
+  .cats {
+    background: #fce3d9;
+    border-radius: 28px;
+    padding: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 36px 56px;
+  }
+  @media (max-width: 640px) {
+    .cats {
+      padding: 26px 22px;
+    }
+    .cats h2 {
+      font-size: 34px !important;
+    }
+  }
+  /* One row per city: the name on the left, its photos on a four-column track. */
+  .trip {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px 32px;
+    align-items: start;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .trip header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .trip-photos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .trip-photos figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--sand);
+    aspect-ratio: 3 / 5;
+  }
+  .trip-photos img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: scale 0.8s var(--ease-out);
+  }
+  .trip-photos figure:hover img {
+    scale: 1.04;
+  }
+  @media (max-width: 860px) {
+    .trip {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Phones: each city becomes a swipeable strip of photos. */
+  @media (max-width: 560px) {
+    .trip-photos {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 0 -20px;
+      padding: 0 20px 4px;
+      scroll-padding: 0 20px;
+    }
+    .trip-photos figure {
+      flex: 0 0 62%;
+      scroll-snap-align: start;
+    }
+  }
+</style>

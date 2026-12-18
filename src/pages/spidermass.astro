@@ -1,0 +1,359 @@
+---
+import { url } from '../lib/url';
+import Layout from '../layouts/Layout.astro';
+import '../styles/case-study.css';
+import Mentors from '../components/Mentors.astro';
+
+const supervision = [
+  { name: 'Dr Léa Ledoux', role: 'Encadrante de stage · PRISM, Inserm U1192', initials: ['LL'], tone: 'teal' },
+  { name: 'Pr Michel Salzet', role: 'Tuteur enseignant-chercheur · direction de PRISM', initials: ['MS'], tone: 'saffron' },
+] as const;
+
+const stats = [
+  { value: '11', label: 'blocs FFPE de cavité buccale, issus de 10 patients' },
+  { value: '99 %', label: 'de précision, cancer contre tissu sain (validation croisée)' },
+  { value: '93 %', label: 'en test à l’aveugle : 12 spots sur 13 bien classés' },
+  { value: '3 728', label: 'protéines détectées en moyenne par échantillon (backside + nLC-MS/MS)' },
+];
+
+const cohort = [
+  ['Muqueuse saine', 8],
+  ['Sous-muqueuse saine', 10],
+  ['Dysplasie de bas grade', 11],
+  ['Dysplasie de haut grade', 7],
+  ['Carcinome verruqueux', 1],
+  ['Carcinome épidermoïde infiltrant', 4],
+] as const;
+
+const steps = [
+  { t: 'Coupes FFPE', d: '7 µm pour l’H&E, 20 µm pour SpiderMass' },
+  { t: 'Annotation', d: 'régions histologiques, code couleur de Gustave Roussy' },
+  { t: 'Profilage SpiderMass', d: '3 tirs laser par zone, modes négatif et positif' },
+  { t: 'Modèles ML', d: '24 algorithmes dans Profiler, validation croisée 5 et 20 plis' },
+  { t: 'Test à l’aveugle', d: 'zones jamais vues pendant l’entraînement' },
+];
+
+const models = [
+  ['Cancer contre sain', 'Ridge Classifier', '99 %'],
+  ['Cancer, sain, dysplasie', 'Ridge Classifier', '86 %'],
+  ['Cancer, sain, dysplasie haut grade, dysplasie bas grade', 'Ridge Classifier', '82 %'],
+  ['Sain, carcinome infiltrant, carcinome verruqueux', 'modèle multi-classe unique', '99 %'],
+  ['Carcinome infiltrant contre verruqueux', 'approche en deux étapes', '99 % puis 100 %'],
+  ['Muqueuse contre sous-muqueuse', 'approche en deux étapes (modèle unique : 89 %)', '95 %'],
+] as const;
+
+const tools = [
+  'SpiderMass (WALDI)',
+  'Profiler',
+  'Ridge Classifier',
+  'PCA',
+  'Volcano plots',
+  'timsTOF fleX',
+  'Evosep One',
+  'DIA-PASEF',
+  'DIA-NN 1.9.2',
+  'MSigDB',
+  'Coloration H&E',
+  'FFPE',
+];
+
+const card =
+  'flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;';
+const h3 = 'margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600';
+const p = 'margin:0;font-size:15px;color:#33415A';
+const eyebrow = 'font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62';
+const h2 = 'margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600';
+const section = 'max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px';
+const chip = 'background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px';
+---
+
+<Layout
+  title="Étude de cas SpiderMass · Nesrine Hocini"
+  description="SpiderMass et diagnostic des cancers de la cavité buccale : profilage moléculaire par laser, modèles de classification et protéomique spatiale."
+  current="/spidermass"
+  footer="compact"
+  class="case-study"
+>
+  <section style="max-width:1120px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px">
+    <a href={url('/etudes-de-cas')} style="align-self:flex-start;font-size:14px;font-weight:600;color:#4A5367;text-decoration:none">
+      &larr; Toutes les études de cas
+    </a>
+    <div style={eyebrow}>Stage de Master 1 · 04/2025 – 06/2025</div>
+    <h1 style="margin:0;max-width:900px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:48px;line-height:1.08;letter-spacing:-0.02em">
+      SpiderMass : un diagnostic moléculaire en temps réel des cancers de la cavité buccale
+    </h1>
+    <p style="margin:0;max-width:760px;font-size:19px;line-height:1.55;color:#33415A">
+      Un laser portatif prélève quelques molécules à la surface d'un tissu et un spectromètre de masse les analyse en
+      quelques secondes. Ce stage évalue si ces profils moléculaires suffisent à distinguer tissu sain, dysplasie et
+      cancer, sans attendre l'analyse histologique.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span style={chip}>PRISM – Inserm U1192, Lille</span>
+      <span style={chip}>Gustave Roussy</span>
+      <span style={chip}>Université de Lille</span>
+    </div>
+    <div style="padding:20px 0;border-top:1px solid #E7DCC8;border-bottom:1px solid #E7DCC8">
+      <Mentors people={supervision} label="Encadrement" size="lg" />
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a
+        class="btn1"
+        href={url('/rapports/rapport-stage-M1-spidermass.pdf')}
+        style="background:#1F7A70;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:8px"
+      >
+        Lire le rapport de stage (PDF, en anglais)
+      </a>
+      <a
+        class="btn2"
+        href={url('/etudes-de-cas')}
+        style="background:#fff;color:#1B2A41;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;border:1px solid #E7DCC8"
+      >
+        Autres études de cas
+      </a>
+    </div>
+    <div class="kpis" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
+      {
+        stats.map((s) => (
+          <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
+            <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">{s.value}</div>
+            <div style="font-size:14px;color:#4A5367">{s.label}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="contexte" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Contexte</div>
+      <h2 style={h2}>Lire un tissu sans attendre l'histologie</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <div style={card}>
+        <h3 style={h3}>Le problème clinique</h3>
+        <p style={p}>
+          Les lésions de la cavité buccale vont de la dysplasie de bas grade au carcinome infiltrant. Leur diagnostic
+          repose sur l'histopathologie : un examen fiable, mais lent et en partie subjectif, qui ne guide pas le
+          chirurgien pendant l'opération.
+        </p>
+        <h3 style={h3}>La technologie</h3>
+        <p style={p}>
+          SpiderMass, développé au laboratoire PRISM, est une micro-sonde laser portative. Son laser infrarouge à 2,94 µm
+          excite l'eau naturellement présente dans les tissus, qui sert de matrice : les biomolécules sont désorbées puis
+          analysées par spectrométrie de masse, en temps réel et de façon peu invasive.
+        </p>
+      </div>
+      <figure class="fig" style="flex:1 1 420px;min-width:0">
+        <img
+          src={url('/images/etudes/spidermass-coupe-he.webp')}
+          width="489"
+          height="256"
+          alt="Coupe de muqueuse buccale colorée à l'hématoxyline-éosine, avec des régions entourées en vert, rouge, bleu et jaune"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Coupe FFPE colorée H&amp;E et annotée selon le code de Gustave Roussy : <b style="color:#2E8B3E">vert</b>, tissu
+          sain ; <b style="color:#B42318">rouge</b>, carcinome ; <b style="color:#2848B0">bleu</b>, dysplasie de haut
+          grade ou carcinome in situ ; <b style="color:#A07800">jaune</b>, dysplasie de bas grade. Figure 4 du rapport.
+        </figcaption>
+      </figure>
+    </div>
+    <div style={card + 'flex:0 0 auto'}>
+      <h3 style={h3}>Objectif du stage</h3>
+      <p style={p}>
+        Déterminer si SpiderMass peut devenir un outil d'aide au diagnostic peropératoire, capable de :
+      </p>
+      <ul style="margin:0;padding-left:20px;font-size:15px;color:#33415A;display:flex;flex-direction:column;gap:4px">
+        <li>délimiter les zones tumorales infiltrantes ;</li>
+        <li>distinguer dysplasie de haut grade et de bas grade ;</li>
+        <li>séparer muqueuse et sous-muqueuse saines.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="methodes" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Démarche</div>
+      <h2 style={h2}>De la coupe au modèle de classification</h2>
+    </div>
+    <ol class="steps" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px">
+      {
+        steps.map((s, i) => (
+          <li style="flex:1 1 180px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px">
+            <div style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700;color:#B93A16">{i + 1}</div>
+            <div style="font-weight:600;font-size:16px">{s.t}</div>
+            <div style="font-size:13px;color:#4A5367;margin-top:4px">{s.d}</div>
+          </li>
+        ))
+      }
+    </ol>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style={card}>
+        <h3 style={h3}>Cohorte</h3>
+        <p style={p}>
+          Sur 53 blocs FFPE reçus, les 11 blocs de cavité buccale (10 patients) ont été retenus. Régions analysées :
+        </p>
+        <div style="overflow-x:auto">
+          <table class="t" style="width:100%">
+            <thead>
+              <tr><th scope="col">Région histologique</th><th scope="col" style="text-align:right">Zones</th></tr>
+            </thead>
+            <tbody>
+              {
+                cohort.map(([name, n]) => (
+                  <tr>
+                    <th scope="row">{name}</th>
+                    <td style="text-align:right">{n}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style={card}>
+        <h3 style={h3}>Deux gammes de masse, deux modes</h3>
+        <p style={p}>
+          Les spectres ont été acquis en ionisation négative et positive, sur deux gammes : les phospholipides (m/z
+          600–1100) et les métabolites (m/z 50–600). Pour chaque comparaison, 24 algorithmes ont été testés dans
+          Profiler, l'outil bioinformatique maison de PRISM ; les trois meilleurs ont été retenus sur leur précision.
+        </p>
+        <h3 style={h3}>Volet protéomique</h3>
+        <p style={p}>
+          En irradiation par l'arrière de la lame (« backside »), SpiderMass sert aussi à prélever le tissu pour la
+          protéomique : digestion trypsique, nLC-MS/MS sur timsTOF fleX en DIA-PASEF, recherche avec DIA-NN, puis ANOVA et
+          enrichissement MSigDB.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultats" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Résultats</div>
+      <h2 style={h2}>Des modèles précis, et robustes à l'aveugle</h2>
+    </div>
+    <div style={card + 'flex:0 0 auto'}>
+      <h3 style={h3}>Meilleurs modèles en validation croisée</h3>
+      <div style="overflow-x:auto">
+        <table class="t" style="width:100%">
+          <thead>
+            <tr>
+              <th scope="col">Comparaison</th>
+              <th scope="col">Modèle</th>
+              <th scope="col" style="text-align:right">Précision</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              models.map(([cmp, model, acc]) => (
+                <tr>
+                  <th scope="row">{cmp}</th>
+                  <td>{model}</td>
+                  <td style="text-align:right;white-space:nowrap;font-weight:600;color:#1A6B62">{acc}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:0;font-size:13px;color:#4A5367">
+        Le Ridge Classifier a donné la meilleure précision dans la plupart des comparaisons.
+      </p>
+    </div>
+    <figure class="fig">
+      <img
+        src={url('/images/etudes/spidermass-modeles.webp')}
+        width="958"
+        height="248"
+        alt="Diagramme en barres comparant la précision de 24 algorithmes, puis matrice de confusion : 15 cancers bien classés, 55 zones saines bien classées, une seule erreur"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        À gauche, les 24 algorithmes comparés (cancer contre sain, mode négatif, m/z 600–1100). À droite, la matrice de
+        confusion du Ridge Classifier : une seule zone saine classée à tort comme cancer sur 71. Figures 5 et 6 du rapport,
+        validation croisée à 5 plis.
+      </figcaption>
+    </figure>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style={card}>
+        <h3 style={h3}>Test à l'aveugle</h3>
+        <div style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:#1A6B62">93 %</div>
+        <p style={p}>
+          Sur des zones jamais utilisées pour l'entraînement : 12 spots sur 13 bien classés en cancer contre sain, 15 sur
+          17 (89 %) en cancer, sain et dysplasie, 3 sur 4 (75 %) en muqueuse contre sous-muqueuse.
+        </p>
+        <p style="margin:0;font-size:13px;color:#4A5367">
+          Les deux erreurs du modèle à trois classes (une dysplasie de haut grade prédite cancer, une de bas grade prédite
+          saine) illustrent la continuité biologique entre ces stades.
+        </p>
+      </div>
+      <div style={card}>
+        <h3 style={h3}>Biomarqueurs candidats</h3>
+        <p style={p}>
+          Volcano plots et box plots ont fait ressortir des ions discriminants, par exemple entre carcinome infiltrant et
+          verruqueux (m/z 645,35 ; 660,35 ; 769,45 ; 844,55). Les plus discriminants sont à identifier par MS/MS.
+        </p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <div style={card}>
+        <h3 style={h3}>Ce que dit la protéomique</h3>
+        <p style={p}>
+          Sur 40 zones (17 saines, 12 dysplasies de bas grade, 7 de haut grade, 4 cancéreuses), l'ACP sépare nettement
+          les types de tissu et un Ridge Classifier atteint 100 % de précision. 348 protéines ne sont détectées que dans
+          les zones cancéreuses, 235 que dans les zones saines, et 418 protéines sont dérégulées.
+        </p>
+        <p style={p}>
+          Les voies enrichies diffèrent selon le stade : prolifération et réparation de l'ADN dans le cancer (E2F, mTORC1,
+          G2-M, Myc), hypoxie et phosphorylation oxydative dans la dysplasie de haut grade, réponse précoce aux
+          œstrogènes dans la dysplasie de bas grade.
+        </p>
+      </div>
+      <figure class="fig" style="flex:1 1 420px;min-width:0">
+        <img
+          src={url('/images/etudes/spidermass-pca-venn.webp')}
+          width="562"
+          height="225"
+          alt="Nuage de points d'ACP où les quatre types de tissu forment des groupes séparés, et diagramme de Venn des protéines par type de tissu"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          ACP des profils protéiques (A) et diagramme de Venn des protéines détectées par type de tissu (B). Extrait de la
+          figure 9 du rapport.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="limites" style={section}>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style={eyebrow}>Limites et perspectives</div>
+      <h2 style={h2}>Du bloc FFPE au bloc opératoire</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style={card + 'background:#FFF7ED;border-color:#F3D3B5'}>
+        <h3 style={h3}>Limites</h3>
+        <p style={p}>
+          Analyses ex vivo sur coupes FFPE : in vivo, le laser rencontrera d'abord la surface de la muqueuse, la salive
+          et les bactéries. Petite cohorte (11 coupes, 10 patients). La distinction muqueuse / sous-muqueuse reste
+          difficile, tant ces tissus sont proches biochimiquement.
+        </p>
+      </div>
+      <div style={card}>
+        <h3 style={h3}>Perspectives</h3>
+        <p style={p}>
+          Expliquer les modèles (SHAP, LIME), identifier les lipides par MS/MS, tester la détection des marges tumorales
+          le long d'un gradient sain–tumeur, élargir la cohorte, puis miniaturiser le système pour un usage
+          peropératoire.
+        </p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      {tools.map((t) => <span style={chip}>{t}</span>)}
+    </div>
+  </section>
+</Layout>

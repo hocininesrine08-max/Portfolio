@@ -1,0 +1,142 @@
+---
+import { url } from '../lib/url';
+import Layout from '../layouts/Layout.astro';
+import '../styles/case-study.css';
+
+interface Study {
+  eyebrow: string;
+  title: string;
+  place: string;
+  summary: string;
+  tags: string[];
+  tone: string;
+  /** Detailed case-study page. */
+  page: string;
+  image: { src: string; width: number; height: number; alt: string; dark?: boolean };
+  report: { href: string; label: string };
+}
+
+const studies: Study[] = [
+  {
+    eyebrow: 'Stage de Master 2 · 02/2026 – 08/2026',
+    title: 'SCLEROPROT : analyse du protéome circulant dans la sclérodermie systémique',
+    place: 'INFINITE Inserm U1286, Lille · Université de Lille',
+    summary:
+      "Pipeline R reproductible sur 174 individus : protéomique DIA (timsTOF fleX), comparaison des vésicules extracellulaires et des protéines libres (155 et 18 protéines significatives), validation par Western blot, scRNA-seq et RT-qPCR.",
+    tags: ['DIA-NN', 'R', 'PCA', 'STRING', 'Western blot', 'RT-qPCR'],
+    tone: '#F3E9D8',
+    page: '/scleroprot',
+    image: {
+      src: '/images/etudes/scleroprot-umap.webp',
+      width: 501,
+      height: 406,
+      alt: 'Carte UMAP de cellules de peau en scRNA-seq, colorées par population : fibroblastes, macrophages, cellules endothéliales…',
+    },
+    report: { href: '/rapports/rapport-stage-M2-scleroprot.pdf', label: 'Rapport de stage (PDF, 38 p., en anglais)' },
+  },
+  {
+    eyebrow: 'Stage de Master 1 · 04/2025 – 06/2025',
+    title: 'SpiderMass et diagnostic des cancers de la cavité buccale',
+    place: 'PRISM Inserm U1192, Lille · en collaboration avec Gustave Roussy',
+    summary:
+      'Profilage moléculaire par laser de coupes FFPE et modèles de classification (24 algorithmes, Ridge Classifier) : 99 % de précision pour distinguer cancer et tissu sain, 93 % en test à l’aveugle, complétés par une analyse protéomique nLC-MS/MS.',
+    tags: ['Machine learning', 'SpiderMass', 'FFPE', 'nLC-MS/MS'],
+    tone: '#D8EFEA',
+    page: '/spidermass',
+    image: {
+      src: '/images/etudes/spidermass-coupe-he.webp',
+      width: 489,
+      height: 256,
+      alt: 'Coupe de muqueuse buccale colorée à l’hématoxyline-éosine, régions saines, dysplasiques et cancéreuses entourées en couleur',
+    },
+    report: { href: '/rapports/rapport-stage-M1-spidermass.pdf', label: 'Rapport de stage (PDF, 36 p., en anglais)' },
+  },
+  {
+    eyebrow: 'Mémoire de Master · 06/2023',
+    title: 'Anticorps antinucléaires dans la cirrhose biliaire primitive',
+    place: "Laboratoire d'Immunologie, Hôpital Central de l'Armée, Alger · USTHB",
+    summary:
+      'Étude rétrospective sur 66 patients atteints de CBP et 14 témoins sains : détection des ANA par immunofluorescence indirecte sur cellules HEp-2, comparaison selon le statut AMA-M2, caractérisation des anti-Sp100 et anti-gp210 par immunodot et Luminex.',
+    tags: ['IFI HEp-2', 'Immunodot', 'Luminex', 'Auto-immunité'],
+    tone: '#FCE3D9',
+    page: '/anticorps-antinucleaires',
+    image: {
+      src: '/images/etudes/usthb-ifi-carte.svg',
+      width: 452,
+      height: 220,
+      alt: 'Illustration de cellules HEp-2 en immunofluorescence : noyaux mouchetés et à points nucléaires multiples',
+      dark: true,
+    },
+    report: { href: '/rapports/memoire-master-usthb-immunologie.pdf', label: 'Mémoire (PDF, 68 p.)' },
+  },
+];
+---
+
+<Layout
+  title="Études de cas · Nesrine Hocini"
+  description="Projets de recherche de Nesrine Hocini : protéomique de la sclérodermie systémique, SpiderMass en oncologie orale, auto-anticorps dans la cirrhose biliaire primitive."
+  current="/etudes-de-cas"
+  class="case-study"
+>
+  <section style="max-width:1120px;margin:0 auto;padding:24px 32px 48px;display:flex;flex-direction:column;gap:16px">
+    <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1A6B62">
+      Études de cas
+    </div>
+    <h1 style="margin:0;font-family:Fraunces, Georgia, serif;font-weight:700;font-size:60px;line-height:1.05;letter-spacing:-.02em">
+      Trois projets de recherche.
+    </h1>
+    <p style="margin:0;font-size:19px;color:#4A5367;max-width:640px">
+      De la protéomique plasmatique à l'immunologie clinique : pour chaque projet, la question, les méthodes, les
+      résultats et le rapport complet.
+    </p>
+  </section>
+  <section style="max-width:1120px;margin:0 auto;padding:0 32px 80px;display:flex;flex-direction:column;gap:16px">
+    {
+      studies.map((s) => (
+        <article style="background:#fff;border:1px solid #E7DCC8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:28px">
+          <a
+            href={url(s.page)}
+            tabindex="-1"
+            aria-hidden="true"
+            style={`flex:0 1 340px;min-width:240px;align-self:flex-start;display:block;border-radius:14px;overflow:hidden;border:1px solid #E7DCC8;background:${s.image.dark ? '#08130F' : s.tone};aspect-ratio:4/3`}
+          >
+            <img
+              src={url(s.image.src)}
+              width={s.image.width}
+              height={s.image.height}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              style={`display:block;width:100%;height:100%;object-fit:${s.image.dark ? 'contain' : 'cover'}`}
+            />
+          </a>
+          <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1A6B62">
+              {s.eyebrow}
+            </div>
+            <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:26px;line-height:1.2">
+              <a href={url(s.page)} style="color:inherit;text-decoration:none">{s.title}</a>
+            </h2>
+            <div style="font-size:14px;color:#4A5367">{s.place}</div>
+            <p style="margin:4px 0 0;max-width:760px">{s.summary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+              {s.tags.map((t) => (
+                <span class="chip" style="background:#F3E9D8;color:#1B2A41;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:6px">
+              <a href={url(s.page)} style="color:#1A6B62;font-weight:600">
+                Lire l'étude de cas &rarr;
+              </a>
+              <a href={url(s.report.href)} style="color:#1A6B62;font-weight:600">
+                {s.report.label}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</Layout>
