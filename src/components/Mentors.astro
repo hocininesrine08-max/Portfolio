@@ -1,0 +1,130 @@
+---
+/** Supervisors and lab heads, shown as monogram + name + role. */
+export interface Person {
+  /** Full name with title, e.g. "Pr David Launay". */
+  name: string;
+  role: string;
+  /** Monograms; one per person (two for a pair such as co-directors). */
+  initials: string[];
+  tone?: 'coral' | 'teal' | 'saffron';
+}
+interface Props {
+  people: Person[];
+  /** Short line above the list, e.g. "Encadrement". */
+  label?: string;
+  size?: 'md' | 'lg';
+}
+const { people, label, size = 'md' } = Astro.props;
+---
+
+<div class:list={['mentors', `mentors-${size}`]}>
+  {label && <p class="mentors-label">{label}</p>}
+  <ul>
+    {
+      people.map((p) => (
+        <li class="mentor">
+          <span class="marks" aria-hidden="true">
+            {p.initials.map((i) => (
+              <span class:list={['mark', `tone-${p.tone ?? 'teal'}`]}>{i}</span>
+            ))}
+          </span>
+          <span class="who">
+            <span class="name">{p.name}</span>
+            <span class="role">{p.role}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .mentors {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mentors-label {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+  .mentor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .marks {
+    display: flex;
+    flex: 0 0 auto;
+  }
+  .mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    border: 2px solid #fff;
+    box-sizing: border-box;
+  }
+  .mark + .mark {
+    margin-left: -6px;
+  }
+  .mentors-md .marks:has(.mark + .mark) .mark {
+    font-size: 13px;
+  }
+  .tone-coral {
+    background: #fbe1d6;
+    color: var(--rust);
+  }
+  .tone-teal {
+    background: #d9eee9;
+    color: var(--teal-deep);
+  }
+  .tone-saffron {
+    background: #fbebc4;
+    color: var(--ink);
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .role {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .mentors-lg .mark {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+    border-color: var(--paper);
+  }
+  .mentors-lg .name {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 19px;
+  }
+  .mentors-lg .role {
+    font-size: 14px;
+  }
+</style>

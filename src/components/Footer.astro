@@ -1,0 +1,222 @@
+---
+interface Props {
+  /** "cta": big contact call-to-action (default). "compact": slim footer used on the case study. */
+  variant?: 'cta' | 'compact';
+}
+const { variant = 'cta' } = Astro.props;
+const github = 'https://github.com/hocininesrine08-max/ScleroProt-bioinformatics-proteomic-analysis-M2intership';
+---
+
+<footer style="background:#1B2A41;color:#FBF7F0">
+  {variant === 'compact' ? (
+    <div style="max-width:1120px;margin:0 auto;padding:48px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+      <div style="font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">Nesrine Hocini</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+        <a href="/" style="color:#fff">
+          Retour à l'accueil
+        </a>
+        <a href={github} style="color:#fff">
+          Code sur GitHub
+        </a>
+        <a href="mailto:hocininesrine08@gmail.com" style="color:#fff">
+          hocininesrine08@gmail.com
+        </a>
+      </div>
+    </div>
+  ) : (
+    <Fragment>
+      <div style="max-width:1120px;margin:0 auto;padding:64px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+        <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px">
+          <h2 style="margin:0;font-family:Fraunces, Georgia, serif;font-size:44px;line-height:1.1">
+            Une offre, un projet, une collaboration ?
+          </h2>
+          <p style="margin:0;color:#C9D2E3">Écrivez-moi, je réponds avec plaisir.</p>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+            <a href="mailto:hocininesrine08@gmail.com" style="color:#fff">
+              hocininesrine08@gmail.com
+            </a>
+            <a href="tel:+33773116525" style="color:#fff">
+              +33 77 31 16 525
+            </a>
+            <a href="https://linkedin.com/in/nesrine-hocini-a0573324a" style="color:#fff">
+              linkedin.com/in/nesrine-hocini-a0573324a
+            </a>
+          </div>
+        </div>
+        <div style="flex:0 0 120px">
+          <svg
+            viewBox="0 0 120 300"
+            width="100%"
+            role="img"
+            aria-label="Illustration : hélice d'ADN"
+            style="display:block;height:auto;width:120px"
+          >
+            <path
+              d="M60.0 0.0 L69.3 4.3 L78.3 8.6 L86.7 12.9 L94.2 17.1 L100.7 21.4 L105.8 25.7 L109.5 30.0 L111.5 34.3 L111.9 38.6 L110.7 42.9 L107.8 47.1 L103.4 51.4 L97.6 55.7 L90.6 60.0 L82.6 64.3 L73.8 68.6 L64.7 72.9 L55.3 77.1 L46.2 81.4 L37.4 85.7 L29.4 90.0 L22.4 94.3 L16.6 98.6 L12.2 102.9 L9.3 107.1 L8.1 111.4 L8.5 115.7 L10.5 120.0 L14.2 124.3 L19.3 128.6 L25.8 132.9 L33.3 137.1 L41.7 141.4 L50.7 145.7 L60.0 150.0 L69.3 154.3 L78.3 158.6 L86.7 162.9 L94.2 167.1 L100.7 171.4 L105.8 175.7 L109.5 180.0 L111.5 184.3 L111.9 188.6 L110.7 192.9 L107.8 197.1 L103.4 201.4 L97.6 205.7 L90.6 210.0 L82.6 214.3 L73.8 218.6 L64.7 222.9 L55.3 227.1 L46.2 231.4 L37.4 235.7 L29.4 240.0 L22.4 244.3 L16.6 248.6 L12.2 252.9 L9.3 257.1 L8.1 261.4 L8.5 265.7 L10.5 270.0 L14.2 274.3 L19.3 278.6 L25.8 282.9 L33.3 287.1 L41.7 291.4 L50.7 295.7 L60.0 300.0"
+              fill="none"
+              stroke="#FBF7F0"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <line
+              x1="86.0"
+              y1="12.5"
+              x2="34.0"
+              y2="12.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="86.0" cy="12.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="34.0" cy="12.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="112.0"
+              y1="37.5"
+              x2="8.0"
+              y2="37.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="112.0" cy="37.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="8.0" cy="37.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="86.0"
+              y1="62.5"
+              x2="34.0"
+              y2="62.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="86.0" cy="62.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="34.0" cy="62.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="34.0"
+              y1="87.5"
+              x2="86.0"
+              y2="87.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="34.0" cy="87.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="86.0" cy="87.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="8.0"
+              y1="112.5"
+              x2="112.0"
+              y2="112.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="8.0" cy="112.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="112.0" cy="112.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="34.0"
+              y1="137.5"
+              x2="86.0"
+              y2="137.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="34.0" cy="137.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="86.0" cy="137.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="86.0"
+              y1="162.5"
+              x2="34.0"
+              y2="162.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="86.0" cy="162.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="34.0" cy="162.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="112.0"
+              y1="187.5"
+              x2="8.0"
+              y2="187.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="112.0" cy="187.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="8.0" cy="187.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="86.0"
+              y1="212.5"
+              x2="34.0"
+              y2="212.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="86.0" cy="212.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="34.0" cy="212.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="34.0"
+              y1="237.5"
+              x2="86.0"
+              y2="237.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="34.0" cy="237.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="86.0" cy="237.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="8.0"
+              y1="262.5"
+              x2="112.0"
+              y2="262.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="8.0" cy="262.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="112.0" cy="262.5" r="3.6" fill="#F4B942" />
+            <line
+              x1="34.0"
+              y1="287.5"
+              x2="86.0"
+              y2="287.5"
+              stroke="#6C7A93"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <circle cx="34.0" cy="287.5" r="3.6" fill="#FBF7F0" />
+            <circle cx="86.0" cy="287.5" r="3.6" fill="#F4B942" />
+            <path
+              d="M60.0 0.0 L50.7 4.3 L41.7 8.6 L33.3 12.9 L25.8 17.1 L19.3 21.4 L14.2 25.7 L10.5 30.0 L8.5 34.3 L8.1 38.6 L9.3 42.9 L12.2 47.1 L16.6 51.4 L22.4 55.7 L29.4 60.0 L37.4 64.3 L46.2 68.6 L55.3 72.9 L64.7 77.1 L73.8 81.4 L82.6 85.7 L90.6 90.0 L97.6 94.3 L103.4 98.6 L107.8 102.9 L110.7 107.1 L111.9 111.4 L111.5 115.7 L109.5 120.0 L105.8 124.3 L100.7 128.6 L94.2 132.9 L86.7 137.1 L78.3 141.4 L69.3 145.7 L60.0 150.0 L50.7 154.3 L41.7 158.6 L33.3 162.9 L25.8 167.1 L19.3 171.4 L14.2 175.7 L10.5 180.0 L8.5 184.3 L8.1 188.6 L9.3 192.9 L12.2 197.1 L16.6 201.4 L22.4 205.7 L29.4 210.0 L37.4 214.3 L46.2 218.6 L55.3 222.9 L64.7 227.1 L73.8 231.4 L82.6 235.7 L90.6 240.0 L97.6 244.3 L103.4 248.6 L107.8 252.9 L110.7 257.1 L111.9 261.4 L111.5 265.7 L109.5 270.0 L105.8 274.3 L100.7 278.6 L94.2 282.9 L86.7 287.1 L78.3 291.4 L69.3 295.7 L60.0 300.0"
+              fill="none"
+              stroke="#F4B942"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+      <div style="border-top:1px solid #34445F;padding:18px 32px;text-align:center;font-size:13px;color:#9FB0C8">
+        © 2026 Nesrine Hocini · Bioinformatique et biologie des systèmes
+      </div>
+    </Fragment>
+  )}
+</footer>

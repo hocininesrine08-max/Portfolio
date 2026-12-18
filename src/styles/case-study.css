@@ -1,0 +1,42 @@
+/* Styles specific to the SCLEROPROT case study page. */
+.case-study a:hover {
+  color: #14594f;
+}
+
+.btn1:hover {
+  background: #14594f !important;
+}
+.btn2:hover {
+  border-color: #1f7a70 !important;
+}
+
+/* Data tables */
+.t {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  font-size: 14px;
+  color: #33415a;
+  text-align: left;
+}
+.t th,
+.t td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e7dcc8;
+  vertical-align: top;
+  font-weight: 400;
+}
+.t thead th {
+  font-weight: 600;
+  color: #1b2a41;
+  background: #f6eedf;
+  border-bottom: 1px solid #e7dcc8;
+}
+.t tbody th {
+  font-weight: 600;
+  color: #1b2a41;
+}
+.t tbody tr:last-child th,
+.t tbody tr:last-child td {
+  border-bottom: 0;
+}

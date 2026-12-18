@@ -1,0 +1,32 @@
+---
+interface Props {
+  /** Route of the current page, used to highlight its nav link. */
+  current: string;
+}
+const { current } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Accueil' },
+  { href: '/parcours', label: 'Parcours' },
+  { href: '/competences', label: 'Compétences' },
+  { href: '/scleroprot', label: 'Étude de cas' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <a href="/" class="brand">
+    <span class="brand-mark">
+      NH
+      <span class="brand-dot"></span>
+    </span>
+    <span class="brand-name">Nesrine Hocini</span>
+  </a>
+  <nav aria-label="Navigation principale" class="nav">
+    {links.map(({ href, label }) => (
+      <a href={href} class="nav-link" aria-current={href === current ? 'page' : undefined}>
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>

@@ -1,0 +1,1172 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/case-study.css';
+import Mentors from '../components/Mentors.astro';
+
+const supervision = [
+  { name: 'Pr David Launay', role: 'Directeur de stage · INFINITE, Inserm U1286', initials: ['DL'], tone: 'coral' },
+  { name: 'Dr Yanis Zirem', role: 'Tuteur', initials: ['YZ'], tone: 'teal' },
+  {
+    name: 'Prs Michel Salzet et Isabelle Fournier',
+    role: 'Direction de PRISM, Inserm U1192 · collaboration',
+    initials: ['MS', 'IF'],
+    tone: 'saffron',
+  },
+] as const;
+---
+
+<Layout
+  title="Étude de cas SCLEROPROT · Nesrine Hocini"
+  description="SCLEROPROT : signatures protéomiques de la sclérodermie systémique. Pipeline R reproductible, DIA-NN, vésicules extracellulaires et validation expérimentale."
+  current="/scleroprot"
+  footer="compact"
+  class="case-study"
+>
+  <section style="max-width:1120px;margin:0 auto;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px">
+    <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+      Stage de Master 2 · 02/2026 – 08/2026
+    </div>
+    <h1 style="margin:0;max-width:900px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:48px;line-height:1.08;letter-spacing:-0.02em">
+      SCLEROPROT : analyse du protéome circulant dans la sclérodermie systémique
+    </h1>
+    <p style="margin:0;max-width:760px;font-size:19px;line-height:1.55;color:#33415A">
+      Un pipeline bioinformatique reproductible pour comparer deux compartiments plasmatiques, les vésicules
+      extracellulaires (EV) et les protéines libres (FREE), puis prioriser des biomarqueurs candidats et lancer leur
+      validation au laboratoire.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+        INFINITE – Inserm U1286, Lille
+      </span>
+      <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+        Université de Lille
+      </span>
+    </div>
+    <div style="padding:20px 0;border-top:1px solid #E7DCC8;border-bottom:1px solid #E7DCC8">
+      <Mentors people={supervision} label="Sous la direction de" size="lg" />
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a
+        class="btn1"
+        href="https://github.com/hocininesrine08-max/ScleroProt-bioinformatics-proteomic-analysis-M2intership"
+        style="background:#1F7A70;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:8px"
+      >
+        Voir le code sur GitHub
+      </a>
+      <a
+        class="btn2"
+        href="/"
+        style="background:#fff;color:#1B2A41;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;border:1px solid #E7DCC8"
+      >
+        Retour à l'accueil
+      </a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
+      <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
+        <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">174</div>
+        <div style="font-size:14px;color:#4A5367">individus analysés (173 en fraction EV)</div>
+      </div>
+      <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
+        <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">155 / 18</div>
+        <div style="font-size:14px;color:#4A5367">protéines significatives, EV / FREE (FDR &lt; 0,05)</div>
+      </div>
+      <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
+        <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">6</div>
+        <div style="font-size:14px;color:#4A5367">protéines significatives dans les deux compartiments</div>
+      </div>
+      <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:18px 20px">
+        <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:#1A6B62">3</div>
+        <div style="font-size:14px;color:#4A5367">approches de validation : Western blot, scRNA-seq, RT-qPCR</div>
+      </div>
+    </div>
+  </section>
+  <section
+    id="contexte"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Contexte
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        Pourquoi comparer EV et protéines libres ?
+      </h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+        <div style="flex:1 1 160px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;text-align:center">
+          <div style="font-weight:600;font-size:16px">Vasculopathie</div>
+          <div style="font-size:13px;color:#4A5367;margin-top:4px">atteinte des microvaisseaux</div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 160px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;text-align:center">
+          <div style="font-weight:600;font-size:16px">Dysrégulation immunitaire</div>
+          <div style="font-size:13px;color:#4A5367;margin-top:4px">activation immunitaire chronique</div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 160px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;text-align:center">
+          <div style="font-weight:600;font-size:16px">Fibrose</div>
+          <div style="font-size:13px;color:#4A5367;margin-top:4px">dépôt excessif de matrice extracellulaire</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#4A5367">
+        Schéma : la triade pathogénique de la sclérodermie. Les trois processus interagissent et se renforcent
+        mutuellement plutôt que de se succéder.
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 420px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+          Une maladie complexe, des biomarqueurs insuffisants
+        </h3>
+        <p style="margin:0;font-size:15px;color:#33415A">
+          La sclérodermie systémique (ScS) est une maladie auto-immune rare. Elle associe vasculopathie, dysrégulation
+          immunitaire et fibrose de la peau et de plusieurs organes. L'atteinte pulmonaire interstitielle (ScS-ILD) est
+          la première cause de mortalité liée à la maladie.
+        </p>
+        <p style="margin:0;font-size:15px;color:#33415A">
+          Les autoanticorps servent au diagnostic mais reflètent mal l'activité de la maladie : il manque des
+          biomarqueurs circulants dynamiques. Les vésicules extracellulaires protègent leur contenu protéique de la
+          dégradation et reflètent leurs cellules d'origine. Comparer EV et protéines libres chez les mêmes patients
+          apporte donc une information complémentaire.
+        </p>
+      </div>
+      <div style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Objectifs du stage</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="border-top:1px solid #E7DCC8;padding-top:12px">
+            <p style="margin:0;font-size:15px;color:#33415A">
+              <b>1. Méthodologique.</b> Construire un pipeline R transparent et reproductible, de la matrice brute à la
+              priorisation de candidats. La ScS sert de modèle clinique, le pipeline reste transposable à d'autres
+              pathologies.
+            </p>
+          </div>
+          <div style="border-top:1px solid #E7DCC8;padding-top:12px">
+            <p style="margin:0;font-size:15px;color:#33415A">
+              <b>2. Biologique.</b> Appliquer ce pipeline aux compartiments EV et FREE, comparer les signatures, puis
+              valider les meilleurs candidats par Western blot et RT-qPCR.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section
+    id="design"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Design de l'étude
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        Du plasma au biomarqueur candidat
+      </h2>
+      <p style="margin:0;max-width:760px;font-size:17px;color:#33415A">
+        Schéma du flux de travail. Les étapes 1 à 7 ont été réalisées par la plateforme, ce stage prend en charge
+        l'analyse des matrices et la validation.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:13px;font-weight:600;color:#4A5367">Laboratoire · plateforme OrganOmics (PRISM U1192)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+        <div style="flex:1 1 190px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">1</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Plasma EDTA</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">
+            500 µL par échantillon, cohorte du CHU de Lille
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 190px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">2</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Centrifugations</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">1 500 × g puis 10 000 × g, 10 min, 4 °C</div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 190px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">3</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Chromatographie d'exclusion</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">SEC, colonne IZON qEV original 70 nm</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+        <div style="flex:1 1 190px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">EV</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Fraction EV enrichie</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">fractions 7 à 10</div>
+        </div>
+        <div style="flex:1 1 190px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">FREE</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Fraction protéines libres</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">fractions 11 à 18</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+        <div style="flex:1 1 190px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">4</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Digestion FASP</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">
+            trypsine, 50 µg de protéines, dessalage sur Evotip
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 190px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">5</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">nLC-MS/MS</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">
+            Evosep One couplé au timsTOF fleX, mode DIA-PASEF
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 190px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">6</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">DIA-NN</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">
+            contre UniProt Homo sapiens (20 422 séquences)
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 190px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">7</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Deux matrices</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">intensités protéiques EV et FREE</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:13px;font-weight:600;color:#4A5367">Ce stage · bioinformatique et validation</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+        <div style="flex:1 1 190px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">8</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Pipeline R</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">
+            contrôle qualité, imputation, ACP, statistiques
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 190px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">9</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Interprétation</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">réseaux STRING, enrichissement Gene Ontology</div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+          <path
+            d="M7 4l6 6-6 6"
+            fill="none"
+            stroke="#8A8F9C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div style="flex:1 1 190px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">10</div>
+          <div style="font-weight:600;font-size:15px;line-height:1.3">Validation</div>
+          <div style="font-size:13px;color:#4A5367;line-height:1.45">Western blot, scRNA-seq de la peau, RT-qPCR</div>
+        </div>
+      </div>
+    </div>
+    <p style="margin:0;font-size:13px;color:#4A5367">
+      Sans caractérisation orthogonale (CD9, CD63, CD81), la fraction vésiculaire est qualifiée d'« enrichie en EV »,
+      conformément aux recommandations MISEV.
+    </p>
+  </section>
+  <section
+    id="cohorte"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Cohorte
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        Un spectre clinique complet, du Raynaud à la ScS établie
+      </h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1.4 1 460px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+          Effectifs par groupe clinique (fraction FREE)
+        </h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="flex:0 0 130px;font-weight:600;font-size:14px">Témoins sains</div>
+            <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+              <div style="width:72.7%;height:18px;border-radius:4px;background:#1F7A70"></div>
+            </div>
+            <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">40</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="flex:0 0 130px;font-weight:600;font-size:14px">ScS limitée</div>
+            <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+              <div style="width:100.0%;height:18px;border-radius:4px;background:#1F7A70"></div>
+            </div>
+            <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">55</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="flex:0 0 130px;font-weight:600;font-size:14px">ScS diffuse</div>
+            <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+              <div style="width:67.3%;height:18px;border-radius:4px;background:#1F7A70"></div>
+            </div>
+            <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">37</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="flex:0 0 130px;font-weight:600;font-size:14px">VEDOSS</div>
+            <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+              <div style="width:20.0%;height:18px;border-radius:4px;background:#7AA9A3"></div>
+            </div>
+            <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">11</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="flex:0 0 150px;font-weight:600;font-size:14px">Raynaud idiopathique</div>
+            <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+              <div style="width:36.4%;height:18px;border-radius:4px;background:#7AA9A3"></div>
+            </div>
+            <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">20</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="flex:0 0 150px;font-weight:600;font-size:14px">Raynaud connectif</div>
+            <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+              <div style="width:20.0%;height:18px;border-radius:4px;background:#7AA9A3"></div>
+            </div>
+            <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">11</div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:13px;color:#4A5367">
+          Total FREE : 174 individus. La fraction EV compte les mêmes groupes, avec 39 témoins sains au lieu de 40.
+        </p>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+          Repères de la cohorte
+        </h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <div style="font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:700;color:#1A6B62">92</div>
+            <div style="font-size:14px;color:#4A5367">patients ScS (55 limitées, 37 diffuses)</div>
+          </div>
+          <div>
+            <div style="font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:700;color:#1A6B62">38</div>
+            <div style="font-size:14px;color:#4A5367">patients ScS avec atteinte pulmonaire interstitielle (ILD1)</div>
+          </div>
+          <div>
+            <div style="font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:700;color:#1A6B62">
+              141 F / 33 H
+            </div>
+            <div style="font-size:14px;color:#4A5367">reflet de la prédominance féminine de la maladie</div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:13px;color:#4A5367">
+          Consentement écrit de tous les patients, avis favorable du comité de protection des personnes, données
+          anonymisées avant analyse.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section
+    id="pipeline"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Pipeline bioinformatique
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        R, de la matrice brute aux candidats
+      </h2>
+      <p style="margin:0;max-width:760px;font-size:17px;color:#33415A">
+        Extraits du script du projet (R 4.6, dplyr, ggplot2, FactoMineR, imputeLCMD, VennDiagram). Le dépôt GitHub
+        contient l'analyse complète.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">ÉTAPE 1</div>
+          <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+            Contrôle qualité et imputation
+          </h3>
+          <p style="margin:0;font-size:15px;color:#33415A">
+            Les protéines trop peu complètes sont filtrées, avec un « sauvetage » de quelques protéines discriminantes
+            et un filtre de variance. Les valeurs manquantes restantes sont imputées par QRILC, une méthode qui les
+            traite comme des mesures sous le seuil de détection.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px">
+            <div style="font-size:13px;font-weight:600;color:#4A5367">
+              Protéines avant et après prétraitement (880 au départ)
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="flex:0 0 56px;font-weight:600;font-size:14px">EV</div>
+              <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                <div style="width:71.0%;height:18px;border-radius:4px;background:#1F7A70"></div>
+              </div>
+              <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">625 conservées</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="flex:0 0 56px;font-weight:600;font-size:14px">FREE</div>
+              <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                <div style="width:53.0%;height:18px;border-radius:4px;background:#7AA9A3"></div>
+              </div>
+              <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">466 conservées</div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1.5 1 460px;min-width:0">
+          <pre style="margin:0;background:#1B2A41;color:#F3E9D8;border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre"><span style="color:#C9B99B"># Filtre de complétude, appliqué séparément à EV et FREE</span>
+taux_na_ev &lt;- colMeans(is.na(matrice_ev_brute))
+ev_solides &lt;- names(taux_na_ev[taux_na_ev &lt;= 0.70])
+
+<span style="color:#C9B99B"># Imputation des valeurs manquantes censurées à gauche (QRILC)</span>
+matrice_ev_imputee &lt;- impute.QRILC(mat_ev_safe)[[1]]</pre>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">ÉTAPE 2</div>
+          <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+            Détection d'échantillons aberrants
+          </h3>
+          <p style="margin:0;font-size:15px;color:#33415A">
+            Une ACP est réalisée sur chaque matrice. Un échantillon est signalé s'il s'éloigne de l'origine de plus de
+            la moyenne + 2,5 écarts-types. Aucun échantillon n'a dépassé ce seuil : tous ont été conservés.
+          </p>
+        </div>
+        <div style="flex:1.5 1 460px;min-width:0">
+          <pre style="margin:0;background:#1B2A41;color:#F3E9D8;border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre">res_pca &lt;- PCA(mat_prot, scale.unit = TRUE, graph = FALSE)
+
+<span style="color:#C9B99B"># Distance à l'origine dans le plan PC1-PC2</span>
+coords$Distance_Centre &lt;- sqrt(coords$PC1^2 + coords$PC2^2)
+seuil_outlier &lt;- mean(coords$Distance_Centre) +
+  2.5 * sd(coords$Distance_Centre)
+coords$Est_Outlier &lt;- coords$Distance_Centre &gt; seuil_outlier</pre>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">ÉTAPE 3</div>
+          <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+            Analyse différentielle
+          </h3>
+          <p style="margin:0;font-size:15px;color:#33415A">
+            Test t par protéine, puis correction de Benjamini–Hochberg : une protéine est significative si sa FDR est
+            inférieure à 0,05. Les volcano plots utilisent en plus un seuil de fold change. Pour trois groupes, une
+            ANOVA précède des comparaisons post-hoc.
+          </p>
+        </div>
+        <div style="flex:1.5 1 460px;min-width:0">
+          <pre style="margin:0;background:#1B2A41;color:#F3E9D8;border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre">resultats &lt;- data.frame(
+  Proteine = prot,
+  Log2FC   = mean(valeurs_ssc) - mean(valeurs_hc),
+  PValue   = t.test(valeurs_ssc, valeurs_hc)$p.value
+)
+
+<span style="color:#C9B99B"># Correction des tests multiples (Benjamini-Hochberg)</span>
+resultats$FDR &lt;- p.adjust(resultats$PValue, method = "BH")</pre>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#1A6B62">ÉTAPE 4</div>
+          <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+            Intégration EV et FREE
+          </h3>
+          <p style="margin:0;font-size:15px;color:#33415A">
+            Les listes significatives de chaque compartiment sont croisées, visualisées en diagramme de Venn et
+            comparées par leurs valeurs de FDR, pour repérer les candidats robustes aux deux compartiments.
+          </p>
+        </div>
+        <div style="flex:1.5 1 460px;min-width:0">
+          <pre style="margin:0;background:#1B2A41;color:#F3E9D8;border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre">sig_ev   &lt;- stats_ev_final   %&gt;% filter(FDR &lt; 0.05) %&gt;% pull(Proteine)
+sig_free &lt;- stats_free_final %&gt;% filter(FDR &lt; 0.05) %&gt;% pull(Proteine)
+
+<span style="color:#C9B99B"># Protéines significatives dans les deux compartiments</span>
+proteines_communes &lt;- intersect(sig_ev, sig_free)
+
+venn.diagram(x = list(EV = sig_ev, FREE = sig_free), filename = NULL)</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section
+    id="resultats"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Résultats
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        Une signature large dans les EV, quelques candidats communs
+      </h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:56px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">
+          Signature ScS contre témoins sains
+        </h3>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#4A5367">
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            <span style="width:12px;height:12px;border-radius:3px;background:#1F7A70"></span>↑ plus abondante dans la
+            ScS
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            <span style="width:12px;height:12px;border-radius:3px;background:#E4572E"></span>↓ moins abondante dans la
+            ScS
+          </span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:20px">
+          <div style="flex:1.2 1 480px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              Vésicules extracellulaires : 155 protéines
+            </h3>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">PRDX2 ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:97.6%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 4,77×10⁻⁸</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">FGFBP2 ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:97.6%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 4,77×10⁻⁸</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">CNDP1 ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:87.2%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 2,88×10⁻⁷</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">APOA4 ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:81.1%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 8,36×10⁻⁷</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">GP1BB ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:79.7%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 1,06×10⁻⁶</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">PNP ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:79.7%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 1,06×10⁻⁶</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">APOA1 ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:79.7%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 1,06×10⁻⁶</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">PON1 ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:79.7%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 1,06×10⁻⁶</div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1 1 420px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              Protéines libres : 18 protéines
+            </h3>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">CNDP1 ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:91.6%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 1,17×10⁻³</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">CA1 ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:70.3%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 5,56×10⁻³</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">CAT ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:70.3%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 5,56×10⁻³</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">BLVRB ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:70.3%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 5,56×10⁻³</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">SFTPB ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:65.9%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 7,70×10⁻³</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">SELENOP ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:53.4%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 1,95×10⁻²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:13px;color:#4A5367">
+          Longueur des barres : −log10(FDR), ScS contre témoins sains. Seules les protéines du top 10 dont la FDR est
+          chiffrée dans le rapport sont tracées : C4BPA et CAND1 (EV), HBB, HBD, SELENBP1 et VWF (FREE) sont omises.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">
+          Ce que partagent les deux compartiments
+        </h3>
+        <div style="display:flex;flex-wrap:wrap;gap:20px">
+          <div style="flex:1 1 420px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              Recouvrement des signatures
+            </h3>
+            <div style="display:flex;justify-content:center;padding:8px 0">
+              <div style="position:relative;width:100%;max-width:390px;aspect-ratio:390/230">
+                <div style="position:absolute;left:0;top:0;width:62%;height:100%;border-radius:50%;background:rgba(15,118,110,0.22);border:2px solid #1F7A70"></div>
+                <div style="position:absolute;left:38%;top:0;width:62%;height:100%;border-radius:50%;background:rgba(16,33,31,0.12);border:2px solid #1B2A41"></div>
+                <div style="position:absolute;left:6%;top:40%;width:24%;text-align:center">
+                  <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;line-height:1">149</div>
+                  <div style="font-size:12px;color:#4A5367">EV seules</div>
+                </div>
+                <div style="position:absolute;left:38%;top:40%;width:24%;text-align:center">
+                  <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;line-height:1;color:#1A6B62">
+                    6
+                  </div>
+                  <div style="font-size:12px;color:#4A5367">communes</div>
+                </div>
+                <div style="position:absolute;left:70%;top:40%;width:24%;text-align:center">
+                  <div style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;line-height:1">12</div>
+                  <div style="font-size:12px;color:#4A5367">FREE seules</div>
+                </div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;color:#4A5367">
+              Protéines significatives (FDR &lt; 0,05) dans chaque compartiment. Les effectifs « seules » sont déduits
+              de 155, 18 et 6.
+            </p>
+          </div>
+          <div style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              Six candidats partagés
+            </h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+                PRDX2
+              </span>
+              <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+                CAT
+              </span>
+              <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+                CA1
+              </span>
+              <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+                HRG
+              </span>
+              <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+                SFTPB
+              </span>
+              <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+                CNDP1
+              </span>
+            </div>
+            <p style="margin:0;font-size:15px;color:#33415A">
+              Deux axes biologiques se dégagent : le <b>stress oxydatif</b> (PRDX2 et CAT, deux enzymes antioxydantes
+              qui catabolisent le peroxyde d'hydrogène) et l'<b>atteinte pulmonaire</b> (SFTPB, protéine du surfactant).
+            </p>
+            <p style="margin:0;font-size:15px;color:#33415A">
+              La signature est bien plus large dans les EV que dans les protéines libres, ce qui va dans le sens de
+              vésicules concentrant des molécules de signalisation issues des cellules activées.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">Phénotypes cliniques</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:20px">
+          <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              ScS diffuse contre limitée
+            </h3>
+            <div style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:#4A5367">
+              0 protéine
+            </div>
+            <p style="margin:0;font-size:15px;color:#33415A">
+              Aucune protéine significative après correction (FDR &lt; 0,05), ni en EV ni en FREE. Ce résultat négatif
+              est conservé tel quel : la classification limitée/diffuse repose sur l'étendue de l'atteinte cutanée et ne
+              recoupe peut-être pas l'hétérogénéité protéique.
+            </p>
+          </div>
+          <div style="flex:1.2 1 400px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              Atteinte pulmonaire : ILD1 contre ILD0
+            </h3>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">SFTPB ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:94.2%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 1,61×10⁻²</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">APCS ↑</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:85.3%;height:18px;border-radius:4px;background:#1F7A70"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 2,39×10⁻²</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="flex:0 0 104px;font-weight:600;font-size:14px">HLA-B ↓</div>
+                <div style="flex:1 1 auto;min-width:0;background:#F6EEDF;border-radius:4px;height:18px">
+                  <div style="width:76.3%;height:18px;border-radius:4px;background:#E4572E"></div>
+                </div>
+                <div style="flex:0 0 118px;font-size:13px;color:#4A5367;text-align:right">FDR 3,53×10⁻²</div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:14px;color:#33415A">
+              Fraction FREE, patients ScS. Aucune protéine significative en EV pour cette comparaison. SFTPB va dans le
+              sens d'une étude indépendante sur les EV de ScS-ILD (Hrkač et al.), à considérer comme un soutien, pas une
+              confirmation.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">
+          Un continuum du Raynaud à la ScS établie
+        </h3>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+            <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;text-align:center">
+              <div style="font-weight:600;font-size:16px">Témoins / Raynaud</div>
+              <div style="font-size:13px;color:#4A5367;margin-top:2px">aucune atteinte établie</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+              <path
+                d="M7 4l6 6-6 6"
+                fill="none"
+                stroke="#8A8F9C"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div style="flex:1 1 200px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:12px;padding:16px;text-align:center">
+              <div style="font-weight:600;font-size:16px">VEDOSS</div>
+              <div style="font-size:13px;color:#4A5367;margin-top:2px">diagnostic très précoce</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:0 0 20px;align-self:center">
+              <path
+                d="M7 4l6 6-6 6"
+                fill="none"
+                stroke="#8A8F9C"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div style="flex:1 1 200px;min-width:0;background:#F3E9D8;border:1px solid #E7DCC8;border-radius:12px;padding:16px;text-align:center">
+              <div style="font-weight:600;font-size:16px">ScS établie</div>
+              <div style="font-size:13px;color:#4A5367;margin-top:2px">fibrose installée</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px">
+            <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+              <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Fraction EV</h3>
+              <p style="margin:0;font-size:15px;color:#33415A">
+                <b>PRDX2</b> augmente de façon progressive : témoins, puis VEDOSS, puis ScS, avec des différences
+                significatives entre les trois groupes.
+              </p>
+              <p style="margin:0;font-size:15px;color:#33415A">
+                <b>PON1</b> et <b>PPP2R5C</b> ne diminuent qu'entre VEDOSS et ScS. Il en va de même pour BTD, F2RL3, F8,
+                LBP, NAP1L1 et VWF par rapport au Raynaud : le changement accompagne le passage vers la fibrose.
+              </p>
+            </div>
+            <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+              <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Fraction FREE</h3>
+              <p style="margin:0;font-size:15px;color:#33415A">
+                <b>APCS, GPX3, GSN, ITIH1 et ITIH2</b> diffèrent déjà entre Raynaud et VEDOSS : certains signaux
+                apparaissent tôt.
+              </p>
+              <p style="margin:0;font-size:15px;color:#33415A">
+                <b>SFTPB, VCL et CA1</b> ne s'élèvent qu'entre VEDOSS et ScS. Les deux compartiments n'évoluent donc pas
+                selon la même cinétique.
+              </p>
+            </div>
+          </div>
+          <p style="margin:0;font-size:13px;color:#4A5367">
+            Le sous-groupe VEDOSS compte 11 individus et le Raynaud 20 : ces comparaisons sont exploratoires.
+          </p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">
+          Enrichissement fonctionnel (STRING, Gene Ontology)
+        </h3>
+        <div style="display:flex;flex-wrap:wrap;gap:20px">
+          <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              EV : processus plaquettaires
+            </h3>
+            <p style="margin:0;font-size:15px;color:#33415A">
+              Top 15 des protéines surexprimées : développement des mégacaryocytes, coagulation, régulation de
+              l'activation plaquettaire (FDR d'environ 4×10⁻⁷ à 1×10⁻³), et catabolisme du peroxyde d'hydrogène.
+            </p>
+          </div>
+          <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+              FREE : processus érythrocytaires
+            </h3>
+            <p style="margin:0;font-size:15px;color:#33415A">
+              Top 15 : transport de l'oxygène et du CO₂, détoxification des oxydants (FDR d'environ 1×10⁻¹⁰ à 1×10⁻²),
+              le catabolisme du peroxyde d'hydrogène étant le terme le plus enrichi.
+            </p>
+          </div>
+          <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#FFF7ED;border-color:#F3D3B5">
+            <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Lecture prudente</h3>
+            <p style="margin:0;font-size:15px;color:#33415A">
+              Ces signatures plaquettaires et érythrocytaires peuvent refléter la préanalytique (activation plaquettaire
+              pendant la coagulation, hémolyse) autant que la maladie. Les données ne permettent pas de trancher.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section
+    id="validation"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Validation expérimentale
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        Trois regards sur PRDX2
+      </h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+          <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+            Western blot : PRDX2
+          </h3>
+          <div style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:#1A6B62">5 / 5</div>
+          <p style="margin:0;font-size:15px;color:#33415A">
+            Bande à ~22 kDa détectée chez les 5 patients ScS, quasi absente chez les 4 témoins. En comparant atteinte
+            pulmonaire ou non : détectée chez 4 patients ILD1 sur 4, signal hétérogène chez les 4 patients ILD0.
+          </p>
+          <p style="margin:0;font-size:13px;color:#4A5367">
+            Observation qualitative sur la fraction FREE seule (matériel EV insuffisant), à confirmer sur une cohorte
+            plus large.
+          </p>
+        </div>
+        <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+          <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+            scRNA-seq de la peau
+          </h3>
+          <div style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:700;color:#1A6B62">
+            10 populations
+          </div>
+          <p style="margin:0;font-size:15px;color:#33415A">
+            Dans les biopsies de peau de patients ScS (traitées par l'équipe bioinformatique de l'unité), PRDX2 est
+            exprimée dans la plupart des populations cellulaires, avec le niveau le plus élevé dans les fibroblastes.
+          </p>
+        </div>
+      </div>
+      <div style="flex:1 1 100%;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+          RT-qPCR sur fibroblastes dermiques primaires
+        </h3>
+        <div style="overflow-x:auto">
+          <table class="t" style="width:100%">
+            <thead>
+              <tr>
+                <th scope="col" style="width:16%">
+                  Gène
+                </th>
+                <th scope="col" style="width:22%">
+                  Condition
+                </th>
+                <th scope="col" style="width:50%">
+                  Résultat (ScS contre témoins, ou avec contre sans TGF-β)
+                </th>
+                <th scope="col" style="width:12%">
+                  p
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">TAGLN2</th>
+                <td>Basale</td>
+                <td>Plus faible dans la ScS (0,136 ± 0,011 contre 0,185 ± 0,015)</td>
+                <td>0,03</td>
+              </tr>
+              <tr>
+                <th scope="row">ACTA2 (α-SMA)</th>
+                <td>Basale</td>
+                <td>Plus élevée dans la ScS (5,47 ± 2,74 contre 0,13 ± 0,04)</td>
+                <td>0,01</td>
+              </tr>
+              <tr>
+                <th scope="row">PRDX2, CAT</th>
+                <td>Basale</td>
+                <td>Pas de différence entre ScS et témoins</td>
+                <td>n.s.</td>
+              </tr>
+              <tr>
+                <th scope="row">PRDX2</th>
+                <td>TGF-β, ScS</td>
+                <td>Diminue (0,049 → 0,036) ; pas de changement chez les témoins</td>
+                <td>0,013</td>
+              </tr>
+              <tr>
+                <th scope="row">CAT</th>
+                <td>TGF-β, ScS</td>
+                <td>Diminue (0,025 → 0,013) ; pas de changement chez les témoins</td>
+                <td>0,0022</td>
+              </tr>
+              <tr>
+                <th scope="row">TAGLN2</th>
+                <td>TGF-β</td>
+                <td>Augmente chez les témoins et dans la ScS</td>
+                <td>0,028 / 0,022</td>
+              </tr>
+              <tr>
+                <th scope="row">ACTA2</th>
+                <td>TGF-β</td>
+                <td>Hausse numérique dans les deux groupes, non significative</td>
+                <td>n.s.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0;font-size:13px;color:#4A5367">
+          Expression relative cible/GAPDH, moyenne ± SEM, test de Mann-Whitney. Témoins n = 4, ScS n = 7 en conditions
+          basales (n = 6 sous TGF-β).
+        </p>
+      </div>
+      <div style="background:#F3E9D8;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+          Ce que dit la discordance protéine / ARNm
+        </h3>
+        <p style="margin:0;font-size:15px;color:#33415A">
+          PRDX2 est plus abondante en protéine dans le sang des patients, mais son ARNm n'augmente pas dans les
+          fibroblastes et baisse même sous TGF-β. Les fibroblastes dermiques ne seraient donc pas la source principale
+          de la PRDX2 circulante. Combiné aux signatures plaquettaires et érythrocytaires, l'hypothèse d'une origine
+          plaquettaire ou érythrocytaire est plausible, et reste à tester (plasma déplété en plaquettes, co-marquages
+          cellulaires).
+        </p>
+      </div>
+    </div>
+  </section>
+  <section
+    id="robustesse"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Robustesse et limites
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        Ce que le pipeline permet, et ce qu'il ne montre pas
+      </h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+          Le choix de l'imputation compte
+        </h3>
+        <p style="margin:0;font-size:15px;color:#33415A">
+          Avec une imputation KNN (k = 10), SFTPB n'est plus significative dans la fraction FREE. Elle l'est
+          systématiquement avec QRILC. Une méthode adaptée aux valeurs censurées à gauche retrouve des protéines proches
+          de la limite de détection.
+        </p>
+      </div>
+      <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">
+          Concordance avec une analyse indépendante
+        </h3>
+        <p style="margin:0;font-size:15px;color:#33415A">
+          Les résultats du pipeline R sont cohérents avec une analyse de 2024 de la même cohorte sur le flux PROFILER /
+          Perseus de la plateforme OrganOmics. Le pipeline R apporte en plus transparence et réutilisabilité.
+        </p>
+      </div>
+      <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#FFF7ED;border-color:#F3D3B5">
+        <h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600">Limites</h3>
+        <p style="margin:0;font-size:15px;color:#33415A">
+          Cohorte monocentrique et transversale. Sous-groupes de faible effectif (VEDOSS, Raynaud). Western blot
+          qualitatif : la β-actine ne convient pas comme contrôle de charge dans cette fraction pauvre en protéines, une
+          normalisation sur l'albumine est en test.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section
+    id="conclusion"
+    style="max-width:1120px;margin:0 auto;padding:0 32px 72px;display:flex;flex-direction:column;gap:28px"
+  >
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#1A6B62">
+        Conclusion
+      </div>
+      <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.15;font-weight:600">
+        Un cadre transposable pour la découverte de biomarqueurs protéomiques
+      </h2>
+    </div>
+    <div style="flex:1 1 100%;min-width:0;background:#fff;border:1px solid #E7DCC8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;">
+      <p style="margin:0;font-size:17px;color:#33415A">
+        Le stage a livré un flux de travail reproductible pour analyser séparément puis comparer deux compartiments
+        protéomiques. Il met en évidence une signature plus large dans les EV (155 protéines) que dans les protéines
+        libres (18), six protéines communes et deux axes biologiques, stress oxydatif et atteinte pulmonaire.
+      </p>
+      <p style="margin:0;font-size:17px;color:#33415A">
+        PRDX2 et SFTPB restent des candidats à valider sur des cohortes plus larges, avec des mesures quantitatives. Le
+        pipeline est transposable à d'autres maladies auto-immunes et fibrosantes.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          R 4.6
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          dplyr / tidyverse
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          ggplot2
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          FactoMineR
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          imputeLCMD
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          VennDiagram
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          DIA-NN
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          DIA-PASEF
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          STRING
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          Gene Ontology
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          Western blot
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          RT-qPCR
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          scRNA-seq
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          GraphPad Prism
+        </span>
+        <span style="background:#F3E9D8;color:#14594F;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px">
+          GitHub
+        </span>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,455 @@
+/* Base styles shared by every page. Page markup keeps its inline styles; this file
+   carries the palette, browser surfaces, interaction states and motion. */
+:root {
+  --paper: #fbf7f0;
+  --sand: #f3e9d8;
+  --line: #e7dcc8;
+  --line-strong: #c9b99b;
+  --ink: #1b2a41;
+  --ink-2: #4a5367;
+  --teal: #1f7a70;
+  --teal-text: #1a6b62;
+  --teal-deep: #14594f;
+  --rust: #b93a16;
+  --coral: #e4572e;
+  --saffron: #f4b942;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  color-scheme: light;
+  scrollbar-color: var(--line-strong) var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+}
+
+.site {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Browser surfaces ---------- */
+::selection {
+  background: var(--saffron);
+  color: var(--ink);
+}
+footer ::selection,
+pre ::selection {
+  background: var(--saffron);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal-text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+footer :focus-visible {
+  outline-color: var(--saffron);
+}
+
+a {
+  color: var(--teal-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease,
+    text-decoration-thickness 0.2s ease;
+}
+a:hover {
+  color: var(--rust);
+  text-decoration-thickness: 2px;
+}
+
+.t {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand:hover {
+  color: var(--ink);
+}
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+  position: relative;
+  transition: transform 0.5s var(--ease-out);
+}
+.brand-dot {
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 2px solid var(--paper);
+  transition: transform 0.5s var(--ease-out);
+}
+.brand:hover .brand-mark {
+  transform: rotate(-8deg);
+}
+.brand:hover .brand-dot {
+  transform: scale(1.3);
+}
+.brand-name {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.nav-link {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  padding-bottom: 4px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.nav-link:hover {
+  color: var(--ink);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+.nav-link[aria-current='page'] {
+  font-weight: 700;
+}
+.nav-link[aria-current='page']::after {
+  background: var(--coral);
+  transform: scaleX(1);
+}
+
+/* ---------- Buttons and interactive cards ---------- */
+.b1,
+.b2,
+.btn1,
+.btn2 {
+  display: inline-block;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+.b1:hover,
+.btn1:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(27, 42, 65, 0.55);
+}
+.b1:hover {
+  background: #0f1b2e !important;
+  color: var(--paper) !important;
+}
+.b2:hover {
+  background: var(--sand) !important;
+  color: var(--ink) !important;
+  transform: translateY(-2px);
+}
+.b1:active,
+.b2:active,
+.btn1:active,
+.btn2:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.contact-card {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+.contact-card > span:first-child {
+  flex: 0 0 auto;
+  transition: transform 0.4s var(--ease-out);
+}
+.contact-card:hover {
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -18px rgba(27, 42, 65, 0.35);
+}
+.contact-card:hover > span:first-child {
+  transform: scale(1.6);
+}
+.contact-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+footer a {
+  text-decoration-color: rgba(251, 247, 240, 0.45);
+}
+footer a:hover {
+  color: var(--saffron) !important;
+  text-decoration-color: var(--saffron);
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hero: the copy settles in, then the illustration assembles itself —
+     helix strands draw, base pairs snap in, the network lights up,
+     and the mass spectrum acquires its peaks. */
+  .hero-copy > * {
+    animation: rise 0.9s var(--ease-out) both;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .hero-copy > :nth-child(4) {
+    animation-delay: 0.2s;
+  }
+  .hero-copy > :nth-child(5) {
+    animation-delay: 0.26s;
+  }
+
+  .art-disc {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: disc 1.4s var(--ease-out) both;
+  }
+  .art-sun,
+  .art-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 0.9s var(--ease-out) both;
+  }
+  .art-sun {
+    animation-delay: 0.5s;
+  }
+  .art-dot {
+    animation-delay: 0.7s;
+  }
+
+  .strand {
+    stroke-dasharray: 1 1;
+    animation: draw 1.8s var(--ease-in-out) 0.15s both;
+  }
+  .art-helix > line,
+  .art-helix > circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 0.6s var(--ease-out) both;
+    animation-delay: calc(0.35s + var(--i, 0) * 24ms);
+  }
+
+  .art-net line {
+    animation: fade 0.8s ease-out both;
+    animation-delay: calc(0.6s + var(--i, 0) * 12ms);
+  }
+  .art-net circle,
+  .art-net text {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 0.7s var(--ease-out) both;
+    animation-delay: calc(0.75s + var(--i, 0) * 10ms);
+  }
+
+  .art-card {
+    animation: fade 0.8s ease-out 0.5s both;
+  }
+  .art-peaks line[stroke-width='2.4'] {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: peak 0.9s var(--ease-out) both;
+    animation-delay: calc(0.8s + var(--i, 0) * 16ms);
+  }
+  .art-peaks text {
+    animation: fade 0.6s ease-out 1.7s both;
+  }
+
+  .art-flask {
+    animation: fade 0.8s ease-out 0.9s both;
+  }
+  .art-bubbles circle {
+    animation: bubble 5s var(--ease-in-out) infinite;
+  }
+  .art-bubbles circle:nth-child(2) {
+    animation-delay: -1.2s;
+    animation-duration: 6s;
+  }
+  .art-bubbles circle:nth-child(3) {
+    animation-delay: -2.6s;
+    animation-duration: 4.4s;
+  }
+  .art-bubbles circle:nth-child(4) {
+    animation-delay: -3.4s;
+    animation-duration: 5.6s;
+  }
+  .art-bubbles circle:nth-child(5) {
+    animation-delay: -0.6s;
+    animation-duration: 6.4s;
+  }
+
+  /* Sections below the fold rise in once. Content stays visible without JS:
+     the hidden state only applies once the script has opted the page in. */
+  .js-reveal main > section:not(:first-child) {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.9s var(--ease-out),
+      translate 1s var(--ease-out);
+  }
+  .js-reveal main > section.is-in {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Volcano plots: the significant proteins surface after the section lands. */
+  .js-reveal main > section svg[aria-label*='olcano'] circle:is([fill='#E4572E'], [fill='#2A9D8F']) {
+    transform-box: fill-box;
+    transform-origin: center;
+    scale: 0;
+    transition: scale 0.8s var(--ease-out) 0.5s;
+  }
+  .js-reveal main > section.is-in svg[aria-label*='olcano'] circle:is([fill='#E4572E'], [fill='#2A9D8F']) {
+    scale: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes disc {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes peak {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes bubble {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@media print {
+  .js-reveal main > section:not(:first-child) {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .site-header,
+  main > section,
+  footer > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  main h1 {
+    font-size: clamp(42px, 12.5vw, 60px) !important;
+  }
+  .case-study main h1 {
+    font-size: clamp(30px, 8.5vw, 40px) !important;
+  }
+  main h2 {
+    font-size: 30px !important;
+  }
+  footer h2 {
+    font-size: 34px !important;
+  }
+}
