@@ -34,6 +34,7 @@ src/
     ├── global.css            # base styles, link colours, button hovers
     └── case-study.css        # tables and buttons of the case study
 public/                       # favicon and lab / university logos, copied as-is
+└── rapports/                 # M1 and M2 internship reports (PDF), linked from Parcours and SCLEROPROT
 .github/workflows/deploy.yml  # builds and deploys to GitHub Pages
 ```
 

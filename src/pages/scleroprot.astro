@@ -5,8 +5,8 @@ import '../styles/case-study.css';
 import Mentors from '../components/Mentors.astro';
 
 const supervision = [
-  { name: 'Pr David Launay', role: 'Directeur de stage · INFINITE, Inserm U1286', initials: ['DL'], tone: 'coral' },
-  { name: 'Dr Yanis Zirem', role: 'Tuteur', initials: ['YZ'], tone: 'teal' },
+  { name: 'Pr David Launay', role: 'Tuteur · INFINITE, Inserm U1286', initials: ['DL'], tone: 'coral' },
+  { name: 'Dr Yanis Zirem', role: 'Co-tuteur', initials: ['YZ'], tone: 'teal' },
   {
     name: 'Prs Michel Salzet et Isabelle Fournier',
     role: 'Direction de PRISM, Inserm U1192 · collaboration',
@@ -53,6 +53,13 @@ const supervision = [
         style="background:#1F7A70;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:8px"
       >
         Voir le code sur GitHub
+      </a>
+      <a
+        class="btn2"
+        href={url('/rapports/rapport-stage-M2-scleroprot.pdf')}
+        style="background:#fff;color:#1B2A41;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;border:1px solid #E7DCC8"
+      >
+        Lire le rapport de stage (PDF)
       </a>
       <a
         class="btn2"

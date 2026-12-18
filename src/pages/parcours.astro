@@ -4,8 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import Mentors from '../components/Mentors.astro';
 
 const m2 = [
-  { name: 'Pr David Launay', role: 'Directeur de stage · INFINITE, Inserm U1286', initials: ['DL'], tone: 'coral' },
-  { name: 'Dr Yanis Zirem', role: 'Tuteur', initials: ['YZ'], tone: 'teal' },
+  { name: 'Pr David Launay', role: 'Tuteur · INFINITE, Inserm U1286', initials: ['DL'], tone: 'coral' },
+  { name: 'Dr Yanis Zirem', role: 'Co-tuteur', initials: ['YZ'], tone: 'teal' },
   {
     name: 'Prs Michel Salzet et Isabelle Fournier',
     role: 'Direction de PRISM, Inserm U1192 · collaboration',
@@ -239,9 +239,14 @@ const m1 = [
               RT-qPCR
             </span>
           </div>
-          <a href={url('/scleroprot')} style="color:#1A6B62;font-weight:600">
-            Voir l'étude de cas, schémas et code &rarr;
-          </a>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+            <a href={url('/scleroprot')} style="color:#1A6B62;font-weight:600">
+              Voir l'étude de cas, schémas et code &rarr;
+            </a>
+            <a href={url('/rapports/rapport-stage-M2-scleroprot.pdf')} style="color:#1A6B62;font-weight:600">
+              Lire le rapport de stage (PDF, 68 p.)
+            </a>
+          </div>
         </div>
         <div style="flex:0 1 300px;min-width:0">
           <div style="background:#FBF7F0;border:1px solid #E7DCC8;border-radius:12px;padding:10px">
@@ -399,6 +404,9 @@ const m1 = [
               FFPE
             </span>
           </div>
+          <a href={url('/rapports/rapport-stage-M1-spidermass.pdf')} style="color:#1A6B62;font-weight:600">
+            Lire le rapport de stage (PDF, 36 p., en anglais)
+          </a>
         </div>
       </article>
       <article style="background:#fff;border:1px solid #E7DCC8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px">
