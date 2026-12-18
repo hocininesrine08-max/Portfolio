@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import '../styles/case-study.css';
 import Mentors from '../components/Mentors.astro';
@@ -55,7 +56,7 @@ const supervision = [
       </a>
       <a
         class="btn2"
-        href="/"
+        href={url('/')}
         style="background:#fff;color:#1B2A41;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;border:1px solid #E7DCC8"
       >
         Retour à l'accueil

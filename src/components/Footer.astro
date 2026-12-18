@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 interface Props {
   /** "cta": big contact call-to-action (default). "compact": slim footer used on the case study. */
   variant?: 'cta' | 'compact';
@@ -12,7 +13,7 @@ const github = 'https://github.com/hocininesrine08-max/ScleroProt-bioinformatics
     <div style="max-width:1120px;margin:0 auto;padding:48px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
       <div style="font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">Nesrine Hocini</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
-        <a href="/" style="color:#fff">
+        <a href={url('/')} style="color:#fff">
           Retour à l'accueil
         </a>
         <a href={github} style="color:#fff">

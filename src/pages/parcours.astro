@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import Mentors from '../components/Mentors.astro';
 
@@ -238,7 +239,7 @@ const m1 = [
               RT-qPCR
             </span>
           </div>
-          <a href="/scleroprot" style="color:#1A6B62;font-weight:600">
+          <a href={url('/scleroprot')} style="color:#1A6B62;font-weight:600">
             Voir l'étude de cas, schémas et code &rarr;
           </a>
         </div>
